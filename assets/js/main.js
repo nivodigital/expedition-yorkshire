@@ -327,10 +327,12 @@
     var name = $('[name="name"]', form);
     var email = $('[name="email"]', form);
     var group = $('[name="group"]', form);
+    var message = $('[name="message"]', form);
     function setInvalid(field, bad) { var w = field.closest(".field"); if (w) w.classList.toggle("invalid", bad); }
     if (name) { var b = !name.value.trim(); setInvalid(name, b); if (b) ok = false; }
     if (email) { var be = !/^\S+@\S+\.\S+$/.test(email.value); setInvalid(email, be); if (be) ok = false; }
     if (group) { var bg = !group.value; setInvalid(group, bg); if (bg) ok = false; }
+    if (message) { var bm = !message.value.trim(); setInvalid(message, bm); if (bm) ok = false; }
     return ok;
   }
   function initForms() {
