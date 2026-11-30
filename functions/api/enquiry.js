@@ -47,8 +47,10 @@ export async function onRequestPost({ request, env }) {
   // 3. Validate the essentials
   const name = clean(data && data.name, MAX.name);
   const email = clean(data && data.email, MAX.email);
+  const message = clean(data && data.message, MAX.message);
   if (!name) return json({ ok: false, error: "Please enter your name." }, 400);
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "Please enter a valid email address." }, 400);
+  if (!message) return json({ ok: false, error: "Please add a message." }, 400);
 
   // 4. Verify the reCAPTCHA v3 token with Google before doing anything else.
   //    Fail closed: a missing secret, a missing token, a failed check, or an
@@ -103,7 +105,6 @@ export async function onRequestPost({ request, env }) {
   const dates = clean(data.dates, MAX.dates);
   const group = clean(data.group, MAX.group);
   const tour = clean(data.tour, MAX.tour);
-  const message = clean(data.message, MAX.message);
 
   // 7. Build the notification email. Reply-To is the customer's own address so
   //    Andrew can reply straight back to them from his inbox.
