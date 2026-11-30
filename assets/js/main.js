@@ -711,8 +711,14 @@
   function clearNonEssentialCookies() {
     // Best-effort removal of first-party analytics/ads cookies on withdrawal.
     // (Third-party cookies on google/doubleclick domains cannot be cleared here.)
-    var host = location.hostname;
-    var domains = ['', host, '.' + host, '.expeditionyorkshire.com'];
+    // Domain scopes are derived from the current host so this works on the live
+    // site and on preview domains alike (a cookie may be scoped to any parent).
+    var parts = location.hostname.split('.');
+    var domains = [''];
+    for (var di = 0; di < parts.length - 1; di++) {
+      var dom = parts.slice(di).join('.');
+      domains.push(dom, '.' + dom);
+    }
     (document.cookie ? document.cookie.split(';') : []).forEach(function (pair) {
       var n = pair.split('=')[0].trim();
       if (!n) return;
