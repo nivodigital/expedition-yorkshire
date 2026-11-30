@@ -7,26 +7,20 @@
 (function () {
   "use strict";
 
-  /* ---------- Microsoft Clarity ----------
-     Loaded once from this shared script (which is included on every page),
-     so Clarity runs site-wide from a single source. Guarded so it can never
-     be injected twice on a page. */
-  (function initClarity() {
+  /* ---------- Microsoft Clarity (consent-gated) ----------
+     The clarity() command queue is defined synchronously so no consent calls
+     are lost, but the Clarity tag itself is NOT loaded until the visitor has
+     accepted cookies (see applyConsent in the consent bar below). Loads once;
+     guarded against double injection. */
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  function eyLoadClarity() {
     if (window.__eyClarityLoaded) return;
     if (document.querySelector('script[src^="https://www.clarity.ms/tag/"]')) { window.__eyClarityLoaded = true; return; }
     window.__eyClarityLoaded = true;
-    // Define the clarity() command queue synchronously (so no early calls are
-    // lost), but defer the actual network load until the browser is idle so it
-    // never competes with first paint. Same tag id, same data captured.
-    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-    function loadClarity() {
-      var l = document, r = "script", i = "xu29b40cn6", t, y;
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    }
-    if ("requestIdleCallback" in window) requestIdleCallback(loadClarity, { timeout: 3000 });
-    else setTimeout(loadClarity, 1500);
-  })();
+    var l = document, r = "script", i = "xu29b40cn6", t, y;
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  }
 
   window.dataLayer = window.dataLayer || [];
   function track(event, params) {
@@ -703,23 +697,88 @@
     });
   }
 
-  /* ---------- Consent bar ---------- */
+  /* ---------- Consent bar (Google Consent Mode v2, advanced) ----------
+     The pre-GTM default (injected by functions/_middleware.js) sets all four
+     consent signals to 'denied'. Accept/Decline here send gtag consent
+     'update' so GA4 & Google Ads honour the choice (cookieless signals while
+     denied, full tracking once granted). Microsoft Clarity is loaded only on
+     acceptance and told to stop if consent is withdrawn.
+     The key is VERSIONED (v2): choices saved under the previous, ineffective
+     implementation ('ey.consent') are ignored, so every visitor makes a fresh
+     choice. */
+  var CONSENT_KEY = 'ey.consent.v2';
+
+  function clearNonEssentialCookies() {
+    // Best-effort removal of first-party analytics/ads cookies on withdrawal.
+    // (Third-party cookies on google/doubleclick domains cannot be cleared here.)
+    // Domain scopes are derived from the current host so this works on the live
+    // site and on preview domains alike (a cookie may be scoped to any parent).
+    var parts = location.hostname.split('.');
+    var domains = [''];
+    for (var di = 0; di < parts.length - 1; di++) {
+      var dom = parts.slice(di).join('.');
+      domains.push(dom, '.' + dom);
+    }
+    (document.cookie ? document.cookie.split(';') : []).forEach(function (pair) {
+      var n = pair.split('=')[0].trim();
+      if (!n) return;
+      if (/^_ga/.test(n) || /^_gcl/.test(n) || /^_clck$/.test(n) || /^_clsk$/.test(n) || n === 'CLID' || n === '_gid') {
+        domains.forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+  }
+
+  function applyConsent(choice) {
+    var granted = choice === 'accepted';
+    var state = granted ? 'granted' : 'denied';
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: state,
+        analytics_storage: state,
+        ad_user_data: state,
+        ad_personalization: state
+      });
+    }
+    if (granted) {
+      eyLoadClarity();
+      try { window.clarity && window.clarity('consent'); } catch (e) {}
+    } else {
+      try { window.clarity && window.clarity('consent', false); } catch (e) {}
+      clearNonEssentialCookies();
+    }
+  }
+
   function initConsent() {
     var c = document.getElementById('consent');
-    if (!c) return;
-    // Remember the choice persistently. If the user has already accepted or
-    // declined, keep the banner hidden on every page load, refresh and on
-    // return in a later browser session. localStorage persists until it is
-    // cleared, so the banner only shows when no choice has been stored yet.
+    // Retire any choice stored under the previous (ineffective) key so it is
+    // never treated as valid consent — the visitor is prompted afresh.
+    try { localStorage.removeItem('ey.consent'); } catch (err) {}
+
     var stored = null;
-    try { stored = localStorage.getItem('ey.consent'); } catch (err) {}
-    if (stored) { c.style.display = 'none'; return; }
-    c.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-consent]');
+    try { stored = localStorage.getItem(CONSENT_KEY); } catch (err) {}
+    if (stored === 'accepted' || stored === 'declined') applyConsent(stored);
+
+    if (c) {
+      if (stored) c.classList.add('hide'); else c.classList.remove('hide');
+      c.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-consent]');
+        if (!t) return;
+        var val = t.getAttribute('data-consent');
+        try { localStorage.setItem(CONSENT_KEY, val); } catch (err) {}
+        applyConsent(val);
+        c.classList.add('hide');
+      });
+    }
+
+    // "Cookie settings" link (footer, site-wide) re-opens the banner so the
+    // visitor can change a previous choice.
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-cookie-settings]');
       if (!t) return;
-      var val = t.getAttribute('data-consent');
-      try { localStorage.setItem('ey.consent', val); } catch (err) {}
-      c.style.display = 'none';
+      e.preventDefault();
+      if (c) c.classList.remove('hide');
     });
   }
 

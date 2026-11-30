@@ -18,6 +18,25 @@
 
 const GTM_ID = "GTM-T9NBZTF7";
 
+// Google Consent Mode v2 (advanced) — defaults MUST run before GTM loads.
+// All four signals default to 'denied' so GA4 / Google Ads send only
+// cookieless consent-mode signals (no non-essential cookies) until the
+// visitor accepts. ads_data_redaction tightens ad data while denied.
+// Returning visitors who accepted (versioned key) are upgraded immediately
+// so no hits are lost. Accept/Decline updates are sent from main.js.
+const CONSENT_DEFAULT =
+  "<!-- Consent Mode v2 defaults -->\n" +
+  "<script>(function(){window.dataLayer=window.dataLayer||[];" +
+  "function gtag(){dataLayer.push(arguments);}window.gtag=window.gtag||gtag;" +
+  "gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied'," +
+  "ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});" +
+  "gtag('set','ads_data_redaction',true);" +
+  "try{if(localStorage.getItem('ey.consent.v2')==='accepted'){" +
+  "gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted'," +
+  "ad_user_data:'granted',ad_personalization:'granted'});}}catch(e){}" +
+  "})();</script>\n" +
+  "<!-- End Consent Mode v2 defaults -->\n";
+
 const GTM_HEAD =
   "<!-- Google Tag Manager -->\n" +
   "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n" +
@@ -42,7 +61,7 @@ export async function onRequest(context) {
 
     return new HTMLRewriter()
       .on("head", {
-        element(el) { el.append(GTM_HEAD, { html: true }); }
+        element(el) { el.append(CONSENT_DEFAULT + GTM_HEAD, { html: true }); }
       })
       .on("body", {
         element(el) { el.prepend(GTM_BODY, { html: true }); }
