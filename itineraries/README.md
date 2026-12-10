@@ -59,12 +59,15 @@ the header's own inset — don't invent a new max-width or padding.
 
 ### Page layout at a glance
 
-1. **Hero** (`.itin-hero`, dark, full-bleed photo) — the inner uses `.itin-wrap`
-   padding so the title lines up with the header. Carries the title **and** the
-   key facts strip (`.itin-hero-facts`) **and** a price + enquiry cluster
-   (`.itin-hero-cta`), so the essentials are visible above the fold. The facts
-   strip shows hairline dividers on one row (desktop) and switches to a clean
-   gap when it wraps (≤1024px) so no stray divider appears.
+1. **Hero** (`.itin-hero`, dark, full-bleed photo) — a two-column grid
+   (`.itin-hero-grid`): the left column (`.itin-hero-main`) holds the title, the
+   description and the key facts strip (`.itin-hero-facts`); the right column is
+   a dedicated **price + enquiry card** (`.itin-hero-cta`) with the price, the
+   Check-availability button and the no-deposit line. The inner uses `.itin-wrap`
+   padding so the left edge lines up with the header. At ≤1024px the grid stacks
+   and the price card drops below the content. The facts strip shows hairline
+   dividers on one row (desktop) and switches to a clean gap when it wraps so no
+   stray divider appears.
 2. **Jump-nav** (`.itin-jumpnav`, sticky).
 3. **Gallery** (`.itin-gallery`, full width — see §7 for image counts).
 4. **Body** (`.itin-layout`) — a two-column grid: **one** content column
@@ -164,7 +167,19 @@ Keep the itinerary name consistent across all CTAs, the form, and the select.
   well. A short final row left-aligns and still reads fine.
 - **Where-to-stay photos** are illustrative until Andrew confirms the hotels —
   keep the `.illus-tag` ("Illustrative photo") badge on each image and the
-  `[ANDREW]` name/details below.
+  `[ANDREW]` name/details below. The `<img>` inside `.itin-hotel-media` is
+  **absolutely positioned** on purpose: that lets the container's `aspect-ratio`
+  control the height so both cards render at exactly the same size regardless of
+  the source image's own (often portrait) dimensions. Don't switch it back to an
+  in-flow `height:100%` image — portrait sources then make the boxes unequal.
+
+### CSS gotcha — spacing tokens
+
+`styles.css` only defines the **even** spacing steps (`--s-1/2/4/6/8/12/16/24/32`).
+The itinerary design also uses `--s-5/7/10/14/20`; these are defined at the top
+of `itinerary.css`. If you move spacing rules elsewhere or see padding/gaps
+collapse to zero, a missing `--s-*` token is the usual cause — an undefined CSS
+variable makes the whole declaration invalid, so the property falls back to 0.
 
 ## 8. `[ANDREW]` placeholders
 

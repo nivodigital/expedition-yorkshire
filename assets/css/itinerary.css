@@ -63,7 +63,18 @@
    outer edges line up with the site header content (max 1440, generous inline
    padding). Every itinerary section uses this so breadcrumb, gallery, body and
    CTA share one consistent left/right edge. */
-:root { --itin-pad: 56px; } /* matches the site header's 56px inset so edges line up */
+:root {
+  --itin-pad: 56px; /* matches the site header's 56px inset so edges line up */
+  /* styles.css only defines the even steps (1,2,4,6,8,12,16,24,32). The
+     itinerary design uses these intermediate steps too; define them here (this
+     stylesheet loads only on itinerary pages) so no spacing silently collapses
+     to 0 from an undefined custom property. */
+  --s-5: 20px;
+  --s-7: 28px;
+  --s-10: 40px;
+  --s-14: 56px;
+  --s-20: 80px;
+}
 .itin-wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--itin-pad); }
 
 /* =========================================================================
@@ -79,7 +90,11 @@
 }
 /* Hero content shares the itinerary container so its left edge lines up with
    the site header and the content below (max 1440, matching inline padding). */
-.itin-hero .hero-inner { position: relative; z-index: 2; max-width: 1440px; margin-inline: auto; padding-inline: var(--itin-pad); padding-top: var(--s-16); padding-bottom: var(--s-16); }
+.itin-hero .hero-inner { position: relative; z-index: 2; max-width: 1440px; margin-inline: auto; padding-inline: var(--itin-pad); padding-top: var(--s-14); padding-bottom: var(--s-14); }
+/* Two-column hero: title, description and facts on the left; a dedicated
+   price/enquiry card on the right. Stacks on smaller screens (see responsive). */
+.itin-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s-12); align-items: center; }
+.itin-hero-main { min-width: 0; }
 .itin-hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin: var(--s-2) 0 var(--s-4); max-width: 18ch; }
 .itin-hero .hero-sub { max-width: 54ch; margin-bottom: var(--s-6); }
 
@@ -101,20 +116,22 @@
 .itin-hero-facts .k { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(243,241,234,0.62); margin-bottom: 3px; }
 .itin-hero-facts .v { display: block; font-size: 1.02rem; font-weight: 500; color: #F3F1EA; }
 
-/* Price + CTA cluster */
+/* Price + enquiry card (right column of the hero) */
 .itin-hero-cta {
-  display: flex; align-items: center; gap: var(--s-8); flex-wrap: wrap;
-  background: rgba(16,23,19,0.52);
-  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
-  border: 1px solid rgba(243,241,234,0.16);
+  display: flex; flex-direction: column; gap: var(--s-6);
+  background: rgba(16,23,19,0.60);
+  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+  border: 1px solid rgba(243,241,234,0.20);
   border-radius: var(--radius-card);
-  padding: var(--s-5) var(--s-6); width: fit-content; max-width: 100%;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.30);
+  padding: var(--s-8); width: 100%;
 }
-.itin-hero-cta .hc-price { display: flex; flex-direction: column; gap: 4px; }
-.itin-hero-cta .hc-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243,241,234,0.66); }
-.itin-hero-cta .hc-amt { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: #fff; }
-.itin-hero-cta .hc-act { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
-.itin-hero-cta .hc-nodep { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: rgba(243,241,234,0.82); }
+.itin-hero-cta .hc-price { display: flex; flex-direction: column; gap: 8px; padding-bottom: var(--s-6); border-bottom: 1px solid rgba(243,241,234,0.18); }
+.itin-hero-cta .hc-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243,241,234,0.70); }
+.itin-hero-cta .hc-amt { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.1; color: #fff; }
+.itin-hero-cta .hc-act { display: flex; flex-direction: column; gap: var(--s-4); align-items: stretch; }
+.itin-hero-cta .hc-act .btn { width: 100%; }
+.itin-hero-cta .hc-nodep { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 0.85rem; color: rgba(243,241,234,0.85); }
 .itin-hero-cta .hc-nodep svg { flex: none; }
 
 /* ---------- Jump-link sub-nav ---------- */
@@ -149,11 +166,12 @@
 /* =========================================================================
    3. BODY LAYOUT — main content + sticky sidebar CTA
    ========================================================================= */
-.itin-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(var(--s-10), 5vw, var(--s-20)); align-items: start; }
+.itin-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(var(--s-8), 4vw, var(--s-12)); align-items: start; }
 .itin-main { min-width: 0; }
-/* Blocks stacked within the main column, separated by hairlines for rhythm */
-.itin-main > .itin-block { padding: var(--s-14) 0; }
-.itin-main > .itin-block:first-child { padding-top: var(--s-10); }
+/* Blocks stacked within the main column, separated by hairline dividers.
+   ~48px of breathing room sits on each side of every divider. */
+.itin-main > .itin-block { padding: var(--s-12) 0; }
+.itin-main > .itin-block:first-child { padding-top: var(--s-8); }
 .itin-main > .itin-block + .itin-block { border-top: 1px solid var(--border-hairline); }
 .itin-head { margin-bottom: var(--s-8); }
 .itin-head .eyebrow { margin-bottom: 8px; }
@@ -196,7 +214,7 @@
 .itin-daymap .dm-t { font-weight: 600; color: var(--ink); }
 .itin-daymap .dm-d { color: var(--ink-muted); font-size: 0.95rem; }
 /* "Right for you / Less good" — two light columns, no filled boxes */
-.itin-forwho { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(var(--s-6), 3vw, var(--s-10)); margin-top: var(--s-10); padding-top: var(--s-10); border-top: 1px solid var(--border-hairline); }
+.itin-forwho { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(var(--s-6), 3vw, var(--s-10)); margin-top: var(--s-8); padding-top: var(--s-8); border-top: 1px solid var(--border-hairline); }
 .itin-forwho .fw { padding: 0; border: 0; background: none; }
 .itin-forwho ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .itin-forwho li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.98rem; }
@@ -231,8 +249,11 @@
    ========================================================================= */
 .itin-hotels { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-6); margin-top: var(--s-6); }
 .itin-hotel { border: 1px solid var(--border-hairline); border-radius: var(--radius-card); overflow: hidden; background: var(--surface-raised); display: flex; flex-direction: column; }
-.itin-hotel-media { aspect-ratio: 16 / 10; background: var(--surface-stone); position: relative; }
-.itin-hotel-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Fixed 16:10 box. The <img> is taken out of flow (absolute) so its intrinsic
+   portrait height can't override aspect-ratio — both cards then render at an
+   identical height whatever the source dimensions. */
+.itin-hotel-media { aspect-ratio: 16 / 10; background: var(--surface-stone); position: relative; overflow: hidden; }
+.itin-hotel-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .itin-hotel-media .illus-tag { position: absolute; top: 10px; left: 10px; background: rgba(31,42,36,0.78); color: #fff; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; }
 .itin-hotel-body { padding: var(--s-6); display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .itin-hotel-body h3 { margin: 0; font-size: 1.15rem; }
@@ -282,6 +303,12 @@
 .itin-review .andrew-block { text-align: left; }
 
 /* =========================================================================
+   FAQ — fill the main content column, left-aligned
+   (base .faq is capped at 860px and centred with margin:auto)
+   ========================================================================= */
+.itin-main .faq { max-width: none; margin: 0; }
+
+/* =========================================================================
    Booking dock — mobile/tablet only (desktop uses the sticky sidebar)
    ========================================================================= */
 @media (min-width: 1025px) { #booking-dock { display: none !important; } }
@@ -295,6 +322,9 @@
      no orphaned cell; it drops to 2-col on phones below. */
   .itin-layout { grid-template-columns: 1fr; gap: 0; }
   .itin-aside { display: none; }
+  /* Hero stacks: price/enquiry card drops below the title + facts */
+  .itin-hero-grid { grid-template-columns: 1fr; gap: var(--s-8); align-items: start; }
+  .itin-hero-cta { max-width: 440px; }
   /* Facts wrap onto multiple rows here — swap the inter-item rules for a clean
      gap so no stray vertical divider appears at the start of a wrapped row. */
   .itin-hero-facts { gap: 12px 30px; }
@@ -303,6 +333,9 @@
 }
 @media (max-width: 760px) {
   :root { --itin-pad: 20px; } /* matches the site header's reduced mobile inset */
+  /* Scale section rhythm down a step on phones */
+  .itin-main > .itin-block { padding: var(--s-10) 0; }
+  .itin-hero-cta { padding: var(--s-6); max-width: none; }
   .itin-hero { min-height: 0; }
   .itin-hero .hero-inner { padding-top: var(--s-12); padding-bottom: var(--s-12); }
   .itin-hero-cta { width: 100%; }
