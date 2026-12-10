@@ -40,10 +40,28 @@ These blocks are identical to every tour page — copy them unchanged:
 - The `<script src="/assets/js/main.js?v=8">` include and the small inline
   itinerary script at the bottom (jump-nav active state + gallery lightbox).
 - `/assets/css/itinerary.css` — all itinerary components live here, so a
-  styling change applies to every itinerary page at once.
+  styling change applies to every itinerary page at once. Bump the `?v=`
+  query when you change it.
 
 GTM, Consent Mode and Microsoft Clarity are injected automatically by
 `functions/_middleware.js` + `main.js` — **nothing to add per page.**
+
+### Page layout at a glance
+
+1. **Hero** (`.itin-hero`, dark, full-bleed photo) — carries the title **and**
+   the key facts strip (`.itin-hero-facts`) **and** a price + enquiry cluster
+   (`.itin-hero-cta`), so the essentials are visible above the fold.
+2. **Jump-nav** (`.itin-jumpnav`, sticky).
+3. **Gallery** (`.itin-gallery`, full width).
+4. **Body** (`.itin-layout`) — a two-column grid: the content column
+   (`.itin-main`, a stack of `.itin-block` sections) and a **sticky sidebar**
+   (`.itin-aside` → `.itin-sidecard`) holding duration, group, price and a
+   persistent Check-availability button. The sidebar is desktop-only; at
+   ≤1024px it is hidden and the `#booking-dock` (mobile/tablet sticky CTA)
+   takes over, so there is never a duplicate CTA box. The dock is hidden on
+   desktop by CSS.
+5. **Designed by Andrew**, **Guest review**, **Final CTA** — full-width bands
+   below the two-column body.
 
 ## 3. What to populate per itinerary (the content zones)
 
@@ -54,17 +72,21 @@ Each zone is marked with an HTML comment (`<!-- ====== SUMMARY ====== -->` etc.)
 | `<title>`, meta description, canonical, OG tags | Page SEO metadata |
 | JSON-LD (`TouristTrip`, `BreadcrumbList`, `FAQPage`) | Trip name, per-day `itemListElement`, FAQs |
 | Breadcrumb | Current page name |
-| Hero | Eyebrow, `<h1>`, sub, hero image (`preload` link too) |
-| Summary (`.itin-facts`) | Who it's for, length, group, pace, best months, base |
-| Price card (`.itin-cta-card`) | Price (or `[ANDREW]` placeholder) |
-| Gallery (`.itin-gallery`) | 5–10 images, labelled by day |
+| Hero (`.itin-hero`) | Eyebrow, `<h1>`, sub, hero image (`preload` link too) |
+| Hero facts (`.itin-hero-facts`) | Who it's for, duration, group, pace, best months (one `<li>` each) |
+| Hero price/CTA (`.itin-hero-cta`) | Price (or `[ANDREW]`) + Check-availability |
+| Sticky sidebar (`.itin-sidecard`) | Duration, group, price (or `[ANDREW]`) + Check-availability |
+| Gallery (`.itin-gallery`) | 5–10 images, labelled by day (see §7 for counts) |
 | Overview | Summary para, "this trip includes", highlight per day, right/less-good |
 | Day-by-day (`.itin-day`) | One `<article class="itin-day">` per day |
-| Where to stay (`.itin-hotel`) | Hotel cards (or `[ANDREW]` placeholders) |
-| Price section | Total, per-person maths, included/excluded |
+| Where to stay (`.itin-hotel`) | Hotel cards: image + `[ANDREW]` name/details |
+| Price section | Total, per-person maths, included/excluded cards |
 | Designed by Andrew | Bio line + "based on a real trip" |
 | Guest review | Real approved review (or `[ANDREW]` placeholder) |
 | FAQs (`.faq`) | Questions + answers (sourced from the tour pages) |
+
+Keep the facts/price in the **hero**, the **sidebar** and (if used) the
+`#booking-dock` consistent — they describe the same trip.
 
 ## 4. Itinerary length is flexible
 
@@ -72,18 +94,23 @@ The day-by-day section is just a list of `.itin-day` articles. **Add or remove
 `<article class="itin-day">` blocks** for a 2-day, 4-day, 5-day trip — the
 layout alternates image side automatically (`:nth-child(even)`). Update:
 
-- the hero "3 days / 3 nights" facts,
+- the hero facts (`.itin-hero-facts`) and the sidebar duration/group,
 - the jump-nav (unchanged — same five anchors),
 - the overview "one highlight per day" list,
 - the JSON-LD `itemListElement` (one per day, `numberOfItems`).
 
+The two-column body and sticky sidebar are length-agnostic — they work the
+same for a 2-day or a 5-day trip with no layout changes.
+
 ## 5. Optional sections can be removed cleanly
 
-Each section is a self-contained `<section>…</section>`. Delete any of these
-wholesale with **no layout breakage**: gallery, "designed by Andrew", guest
-review, where-to-stay. The jump-nav links to `#overview`, `#day-by-day`,
-`#where-to-stay`, `#price`, `#faqs` — if you drop a section, remove its
-jump-nav `<a>` too.
+The body sections are self-contained `<section class="itin-block">…</section>`
+blocks inside `.itin-main`; the full-width bands (designer, review) are their
+own `<section>`. Delete any of these wholesale with **no layout breakage**:
+"designed by Andrew", guest review, where-to-stay (and the full-width gallery
+band). The `.itin-block` hairline dividers re-flow automatically. The jump-nav
+links to `#overview`, `#day-by-day`, `#where-to-stay`, `#price`, `#faqs` — if
+you drop a section, remove its jump-nav `<a>` too.
 
 ## 6. Enquiry identification (important)
 
@@ -111,6 +138,13 @@ Keep the itinerary name consistent across all CTAs, the form, and the select.
   fetchpriority="high"` + a `<link rel="preload">`).
 - Where a needed photo doesn't exist, leave a highlighted `[ANDREW]`
   placeholder and list it for Andrew rather than inventing one.
+- **Gallery:** the grid is uniform (4 columns on desktop/tablet, 2 on mobile),
+  so it tiles cleanly with **no gaps**. It looks most balanced with a photo
+  count that fills full rows — **8 is ideal** (two rows of four); 6 also works
+  well. A short final row left-aligns and still reads fine.
+- **Where-to-stay photos** are illustrative until Andrew confirms the hotels —
+  keep the `.illus-tag` ("Illustrative photo") badge on each image and the
+  `[ANDREW]` name/details below.
 
 ## 8. `[ANDREW]` placeholders
 

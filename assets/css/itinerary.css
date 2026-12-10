@@ -56,44 +56,74 @@
 /* ---------- Breadcrumb: non-linked parent (no hub yet) ---------- */
 .breadcrumbs .crumb-plain { color: var(--ink-muted); }
 
-/* ---------- Itinerary summary box ---------- */
-.itin-summary-wrap { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: var(--s-12); align-items: start; }
-.itin-summary h1 { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: var(--s-4); }
-.itin-summary .itin-lede { font-size: 1.2rem; color: var(--ey-forest); line-height: 1.55; margin-bottom: var(--s-6); max-width: 42ch; }
-.itin-facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; background: var(--border-hairline); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--s-6); }
-.itin-fact { background: var(--surface-raised); padding: 14px 16px; }
-.itin-fact .lbl { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 3px; }
-.itin-fact .val { font-size: 1.02rem; font-weight: 500; color: var(--ink); line-height: 1.3; }
+/* =========================================================================
+   1. HERO — key itinerary facts, price and CTA above the fold
+   ========================================================================= */
+.itin-hero { min-height: min(84vh, 760px); }
+/* Legibility scrim over the hero photo (anchored left, where the text sits) */
+.itin-hero-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(18,26,21,0.86) 0%, rgba(18,26,21,0.66) 42%, rgba(18,26,21,0.18) 78%, rgba(18,26,21,0.05) 100%),
+    linear-gradient(0deg, rgba(18,26,21,0.55) 0%, rgba(18,26,21,0) 42%);
+}
+.itin-hero .hero-inner { position: relative; z-index: 2; max-width: 820px; padding-top: var(--s-16); padding-bottom: var(--s-16); }
+.itin-hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin: var(--s-2) 0 var(--s-4); max-width: 18ch; }
+.itin-hero .hero-sub { max-width: 54ch; margin-bottom: var(--s-6); }
 
-/* Price + CTA card (sticky on desktop) */
-.itin-cta-card { background: var(--surface-raised); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); padding: var(--s-8); position: sticky; top: 92px; }
-.itin-cta-card .ip-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; }
-.itin-cta-card .ip-amt { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--ey-ink); }
-.itin-cta-card .ip-amt span { font-family: var(--font-body); font-size: 0.95rem; color: var(--ink-muted); font-weight: 500; }
-.itin-cta-card .ip-provisional { display: inline-block; margin: 10px 0 2px; font-size: 0.78rem; font-weight: 600; color: var(--andrew, #94501F); background: rgba(181,100,47,0.10); border: 1px dashed #94501F; border-radius: 999px; padding: 3px 10px; }
-.itin-cta-card .btn { width: 100%; margin-top: var(--s-6); }
-.itin-cta-card .ip-note { display: flex; align-items: center; gap: 7px; font-size: 0.85rem; color: var(--ink-muted); margin: 12px 0 0; }
-.itin-cta-card .ip-note svg { color: var(--ey-forest); flex: none; }
+/* Key facts strip */
+.itin-hero-facts {
+  list-style: none; margin: 0 0 var(--s-7); padding: var(--s-4) 0;
+  display: flex; flex-wrap: wrap; gap: 0;
+  border-top: 1px solid rgba(243,241,234,0.22);
+  border-bottom: 1px solid rgba(243,241,234,0.22);
+}
+.itin-hero-facts li {
+  padding: 4px 22px; position: relative;
+}
+.itin-hero-facts li + li::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  height: 30px; width: 1px; background: rgba(243,241,234,0.2);
+}
+.itin-hero-facts li:first-child { padding-left: 0; }
+.itin-hero-facts .k { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(243,241,234,0.62); margin-bottom: 3px; }
+.itin-hero-facts .v { display: block; font-size: 1.02rem; font-weight: 500; color: #F3F1EA; }
+
+/* Price + CTA cluster */
+.itin-hero-cta {
+  display: flex; align-items: center; gap: var(--s-8); flex-wrap: wrap;
+  background: rgba(16,23,19,0.52);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  border: 1px solid rgba(243,241,234,0.16);
+  border-radius: var(--radius-card);
+  padding: var(--s-5) var(--s-6); width: fit-content; max-width: 100%;
+}
+.itin-hero-cta .hc-price { display: flex; flex-direction: column; gap: 4px; }
+.itin-hero-cta .hc-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243,241,234,0.66); }
+.itin-hero-cta .hc-amt { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: #fff; }
+.itin-hero-cta .hc-act { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.itin-hero-cta .hc-nodep { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: rgba(243,241,234,0.82); }
+.itin-hero-cta .hc-nodep svg { flex: none; }
 
 /* ---------- Jump-link sub-nav ---------- */
 /* Sticks just below the sticky site header (≈72px) so the two stack cleanly. */
-.itin-jumpnav { position: sticky; top: 72px; z-index: 90; background: rgba(251,250,246,0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-hairline); }
+.itin-jumpnav { position: sticky; top: 72px; z-index: 90; background: rgba(251,250,246,0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-hairline); }
 .itin-jumpnav-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s-6); display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; }
 .itin-jumpnav-inner::-webkit-scrollbar { display: none; }
 .itin-jumpnav a { flex: none; padding: 15px 16px; font-size: 0.95rem; font-weight: 500; color: var(--ey-forest); border-bottom: 2px solid transparent; white-space: nowrap; }
 .itin-jumpnav a:hover { color: var(--cta); }
 .itin-jumpnav a.is-active { color: var(--ey-ink); border-bottom-color: var(--cta); }
-[id] { scroll-margin-top: 132px; }
+[id] { scroll-margin-top: 140px; }
 
-/* ---------- Gallery ---------- */
-.itin-gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; gap: var(--s-3); }
-.itin-gallery figure { position: relative; margin: 0; border-radius: var(--radius-img); overflow: hidden; background: var(--surface-stone); }
+/* =========================================================================
+   2. GALLERY — balanced uniform grid (no gaps; reusable for any count)
+   ========================================================================= */
+.itin-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); }
+.itin-gallery figure { position: relative; margin: 0; border-radius: var(--radius-img); overflow: hidden; background: var(--surface-stone); aspect-ratio: 4 / 3; }
 .itin-gallery button.gi { display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: zoom-in; background: none; }
 .itin-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
 .itin-gallery button.gi:hover img { transform: scale(1.04); }
 .itin-gallery .gi-day { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: #fff; background: rgba(31,42,36,0.72); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); padding: 4px 10px; border-radius: 999px; pointer-events: none; }
-.itin-gallery .g-wide { grid-column: span 2; }
-.itin-gallery .g-tall { grid-row: span 2; }
 
 /* Lightbox (progressive enhancement) */
 .itin-lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(15,21,17,0.92); display: none; align-items: center; justify-content: center; padding: 24px; }
@@ -104,8 +134,37 @@
 .itin-lightbox .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.12); border: 0; color: #fff; width: 48px; height: 48px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .itin-lightbox .lb-prev { left: 16px; } .itin-lightbox .lb-next { right: 16px; }
 
-/* ---------- Overview ---------- */
-.itin-overview-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s-12); align-items: start; }
+/* =========================================================================
+   3. BODY LAYOUT — main content + sticky sidebar CTA
+   ========================================================================= */
+.itin-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: var(--s-16); align-items: start; }
+.itin-main { min-width: 0; }
+/* Blocks stacked within the main column, separated by hairlines for rhythm */
+.itin-main > .itin-block { padding: var(--s-14) 0; }
+.itin-main > .itin-block:first-child { padding-top: var(--s-10); }
+.itin-main > .itin-block + .itin-block { border-top: 1px solid var(--border-hairline); }
+.itin-head { margin-bottom: var(--s-8); }
+.itin-head .eyebrow { margin-bottom: 8px; }
+.itin-head .lead { margin-top: var(--s-3); max-width: 60ch; }
+
+/* Sticky sidebar */
+.itin-aside { position: sticky; top: 140px; }
+.itin-sidecard { background: var(--surface-raised); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); padding: var(--s-7); }
+.itin-sidecard .sc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); font-size: 0.95rem; }
+.itin-sidecard .sc-row span { color: var(--ink-muted); }
+.itin-sidecard .sc-row strong { color: var(--ink); font-weight: 600; text-align: right; }
+.itin-sidecard .sc-price { padding: 16px 0 2px; }
+.itin-sidecard .sc-label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+.itin-sidecard .sc-amt { display: block; font-family: var(--font-display); font-size: 1.9rem; line-height: 1.1; color: var(--ey-ink); margin-top: 4px; }
+.itin-sidecard .sc-prov { display: inline-block; margin-top: 8px; font-size: 0.74rem; font-weight: 600; color: var(--andrew, #94501F); background: rgba(181,100,47,0.10); border: 1px dashed #94501F; border-radius: 999px; padding: 2px 9px; }
+.itin-sidecard .btn { width: 100%; margin-top: var(--s-6); }
+.itin-sidecard .sc-note { display: flex; gap: 7px; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--ink-muted); margin: 12px 0 0; }
+.itin-sidecard .sc-note svg { color: var(--ey-forest); flex: none; }
+
+/* =========================================================================
+   OVERVIEW
+   ========================================================================= */
+.itin-overview-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s-10); align-items: start; }
 .itin-includes { list-style: none; padding: 0; margin: var(--s-4) 0 0; display: grid; gap: 10px; }
 .itin-includes li { display: flex; gap: 10px; align-items: flex-start; }
 .itin-includes svg { color: var(--ey-forest); flex: none; margin-top: 2px; }
@@ -125,9 +184,11 @@
 .itin-forwho .good li svg { color: var(--ey-forest); }
 .itin-forwho .less li svg { color: var(--ink-muted); }
 
-/* ---------- Day-by-day ---------- */
-.itin-days { display: grid; gap: var(--s-12); }
-.itin-day { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--s-12); align-items: center; }
+/* =========================================================================
+   DAY BY DAY
+   ========================================================================= */
+.itin-days { display: grid; gap: var(--s-10); }
+.itin-day { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: var(--s-8); align-items: center; }
 .itin-day:nth-child(even) .itin-day-media { order: 2; }
 .itin-day-media { position: relative; border-radius: var(--radius-card); overflow: hidden; background: var(--surface-stone); aspect-ratio: 4 / 3; }
 .itin-day-media img { width: 100%; height: 100%; object-fit: cover; }
@@ -145,63 +206,89 @@
 .itin-chip .ic-k { font-weight: 600; }
 .itin-day-link { margin-top: var(--s-2); }
 
-/* ---------- Where to stay ---------- */
-.itin-hotels { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-8); margin-top: var(--s-8); }
+/* =========================================================================
+   WHERE TO STAY
+   ========================================================================= */
+.itin-hotels { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-6); margin-top: var(--s-6); }
 .itin-hotel { border: 1px solid var(--border-hairline); border-radius: var(--radius-card); overflow: hidden; background: var(--surface-raised); display: flex; flex-direction: column; }
-.itin-hotel-media { aspect-ratio: 16/10; background: var(--surface-stone); position: relative; display: flex; align-items: center; justify-content: center; color: var(--ink-muted); }
-.itin-hotel-media img { width: 100%; height: 100%; object-fit: cover; }
+.itin-hotel-media { aspect-ratio: 16 / 10; background: var(--surface-stone); position: relative; }
+.itin-hotel-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.itin-hotel-media .illus-tag { position: absolute; top: 10px; left: 10px; background: rgba(31,42,36,0.78); color: #fff; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; }
 .itin-hotel-body { padding: var(--s-6); display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.itin-hotel-body h3 { margin: 0; font-size: 1.2rem; }
+.itin-hotel-body h3 { margin: 0; font-size: 1.15rem; }
 .itin-hotel-meta { font-size: 0.85rem; color: var(--ink-muted); }
-.itin-stay-note { display: flex; gap: 12px; align-items: flex-start; margin-top: var(--s-8); padding: var(--s-6); background: rgba(50,75,62,0.05); border-radius: var(--radius-card); }
+.itin-stay-note { display: flex; gap: 12px; align-items: flex-start; margin-top: var(--s-6); padding: var(--s-6); background: rgba(50,75,62,0.05); border-radius: var(--radius-card); }
 .itin-stay-note svg { color: var(--ey-forest); flex: none; margin-top: 2px; }
 
-/* ---------- Price ---------- */
-.itin-price-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--s-12); align-items: start; }
-.itin-price-figure { background: var(--surface-raised); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: var(--s-8); }
-.itin-price-figure .pf-amt { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--ey-ink); }
-.itin-price-figure .pf-unit { display: block; color: var(--ink-muted); margin-top: 6px; font-size: 0.95rem; }
-.itin-perhead { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: var(--s-6); }
-.itin-perhead .ph { background: var(--surface-stone); border-radius: var(--radius-card); padding: 14px; text-align: center; }
+/* =========================================================================
+   5. PRICE — balanced figure + included / excluded cards
+   ========================================================================= */
+.itin-price-figure { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: center; background: var(--surface-raised); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: var(--s-8); }
+.itin-price-figure .pf-main .eyebrow { margin-bottom: 6px; }
+.itin-price-figure .pf-amt { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--ey-ink); }
+.itin-price-figure .pf-unit { display: block; color: var(--ink-muted); margin-top: 8px; font-size: 0.95rem; }
+.itin-price-figure .sc-prov { display: inline-block; margin-top: 10px; font-size: 0.74rem; font-weight: 600; color: var(--andrew, #94501F); background: rgba(181,100,47,0.10); border: 1px dashed #94501F; border-radius: 999px; padding: 2px 9px; }
+.itin-perhead { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.itin-perhead .ph { background: var(--surface-stone); border-radius: var(--radius-card); padding: 16px 14px; text-align: center; }
 .itin-perhead .ph .n { font-family: var(--font-display); font-size: 1.5rem; color: var(--ey-ink); }
-.itin-perhead .ph .l { font-size: 0.8rem; color: var(--ink-muted); }
-.itin-incl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); }
-.itin-incl-cols h4 { margin-bottom: var(--s-3); }
-.itin-incl-cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
-.itin-incl-cols li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.96rem; }
-.itin-incl-cols li svg { flex: none; margin-top: 3px; }
-.itin-incl-cols .incl li svg { color: var(--ey-forest); }
-.itin-incl-cols .excl li svg { color: var(--ink-muted); }
+.itin-perhead .ph .l { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.35; }
 
-/* ---------- Designed by Andrew ---------- */
-.itin-designer { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: var(--s-12); align-items: center; }
-.itin-designer-photo { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 1/1; background: var(--surface-stone); max-width: 320px; }
+.itin-incl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: stretch; margin-top: var(--s-8); }
+.incl-card { background: var(--surface-raised); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); padding: var(--s-6); }
+.incl-card h4 { display: flex; align-items: center; gap: 9px; margin: 0 0 var(--s-4); font-size: 1.05rem; }
+.incl-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+.incl-card li { display: flex; gap: 10px; align-items: center; font-size: 0.97rem; }
+.incl-card li svg { flex: none; }
+.incl-card.incl h4 svg, .incl-card.incl li svg { color: var(--ey-forest); }
+.incl-card.excl h4 svg, .incl-card.excl li svg { color: var(--ink-muted); }
+
+/* =========================================================================
+   DESIGNED BY ANDREW
+   ========================================================================= */
+.itin-designer { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: var(--s-10); align-items: center; }
+.itin-designer-photo { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 1 / 1; background: var(--surface-stone); max-width: 320px; }
 .itin-designer-photo img { width: 100%; height: 100%; object-fit: cover; }
 .itin-designer blockquote { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; color: var(--ey-ink); margin: 0 0 var(--s-4); }
 
-/* ---------- Guest review ---------- */
+/* =========================================================================
+   6. GUEST REVIEW
+   ========================================================================= */
 .itin-review { max-width: 760px; margin: 0 auto; text-align: center; }
-.itin-review .stars { color: var(--accent); letter-spacing: 3px; font-size: 1.1rem; }
-.itin-review blockquote { font-family: var(--font-display); font-size: clamp(1.3rem,2.4vw,1.7rem); line-height: 1.4; color: var(--ey-ink); margin: var(--s-4) 0; }
+.itin-review .eyebrow.center { display: block; }
+.itin-review .stars { color: var(--accent); letter-spacing: 3px; font-size: 1.1rem; display: block; margin-top: var(--s-2); }
+.itin-review blockquote { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.4; color: var(--ey-ink); margin: var(--s-4) 0 var(--s-3); }
+.itin-review .itin-review-cite { font-weight: 600; color: var(--ink); }
+.itin-review .itin-review-label { font-size: 0.85rem; color: var(--ink-muted); margin-top: 6px; }
+.itin-review .andrew-block { text-align: left; }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .itin-summary-wrap,
+/* =========================================================================
+   Booking dock — mobile/tablet only (desktop uses the sticky sidebar)
+   ========================================================================= */
+@media (min-width: 1025px) { #booking-dock { display: none !important; } }
+
+/* =========================================================================
+   RESPONSIVE
+   ========================================================================= */
+@media (max-width: 1024px) {
+  /* Collapse the sidebar; key facts/price stay in the hero, CTA in the dock.
+     Gallery stays 4-col here so an 8-image demo tiles as two full rows with
+     no orphaned cell; it drops to 2-col on phones below. */
+  .itin-layout { grid-template-columns: 1fr; gap: 0; }
+  .itin-aside { display: none; }
+}
+@media (max-width: 760px) {
+  .itin-hero { min-height: 0; }
+  .itin-hero .hero-inner { padding-top: var(--s-12); padding-bottom: var(--s-12); }
+  .itin-hero-facts li { padding: 4px 14px; }
+  .itin-hero-cta { width: 100%; }
   .itin-overview-grid,
   .itin-day,
-  .itin-price-grid,
+  .itin-price-figure,
   .itin-designer { grid-template-columns: 1fr; gap: var(--s-8); }
   .itin-day:nth-child(even) .itin-day-media { order: 0; }
-  .itin-cta-card { position: static; }
   .itin-hotels { grid-template-columns: 1fr; }
-  .itin-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 44vw; }
-  .itin-gallery .g-tall { grid-row: span 1; }
-  .itin-gallery .g-wide { grid-column: span 2; }
-}
-@media (max-width: 560px) {
-  .itin-facts { grid-template-columns: 1fr; }
   .itin-forwho,
   .itin-perhead,
-  .itin-incl-cols { grid-template-columns: 1fr; }
-  .itin-gallery { grid-auto-rows: 54vw; }
+  .itin-incl-grid { grid-template-columns: 1fr; }
+  .itin-gallery { grid-template-columns: repeat(2, 1fr); }
 }

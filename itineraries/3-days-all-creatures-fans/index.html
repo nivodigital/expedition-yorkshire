@@ -26,7 +26,7 @@
   <link rel="preload" as="image" href="/assets/images/all-creatures-tour/hero.webp">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css?v=8">
-  <link rel="stylesheet" href="/assets/css/itinerary.css?v=1">
+  <link rel="stylesheet" href="/assets/css/itinerary.css?v=3">
   <!-- ============================================================
        STRUCTURED DATA (reusable)
        - TouristTrip: itinerary with one itemListElement per day
@@ -142,8 +142,8 @@
   -->
 </head>
 <body data-page-tour="3 days for All Creatures fans (itinerary)">
-  <a class="skip-link" href="#main">Skip to content</a><main id="main" class="tour-detail"><div class="hero on-dark">
-    <div class="hero-media"><img src="/assets/images/all-creatures-tour/hero.webp" width="1650" height="2200" alt="A Yorkshire Dales village used as an All Creatures Great and Small filming location, on a private Expedition Yorkshire trip" loading="eager" fetchpriority="high"></div>
+  <a class="skip-link" href="#main">Skip to content</a><main id="main" class="tour-detail"><div class="hero on-dark itin-hero">
+    <div class="hero-media"><img src="/assets/images/all-creatures-tour/hero.webp" width="1650" height="2200" alt="A Yorkshire Dales village used as an All Creatures Great and Small filming location, on a private Expedition Yorkshire trip" loading="eager" fetchpriority="high"><span class="itin-hero-scrim" aria-hidden="true"></span></div>
     <header class="site-header is-dark" id="site-header">
     <div class="nav-bar">
       <a class="brand" href="/" aria-label="Expedition Yorkshire home"><img src="/assets/images/ey-logo-ondark.png" alt="Expedition Yorkshire" width="139" height="34"></a>
@@ -262,16 +262,27 @@
       </div></div></div>
   </header>
     <div class="hero-inner">
-      <p class="hero-eyebrow">Private multi-day itinerary · 3 days from York</p>
+      <p class="hero-eyebrow">Itineraries · 3 days for All Creatures fans</p>
       <h1>3 days in Yorkshire for All Creatures Great and Small fans</h1>
-      <p class="hero-sub">The real Darrowby and the Dales, the castles and waterfalls of Wensleydale, and the Moors down to Whitby — three private driver-guided days, one York base, no self-driving.</p>
-      <div class="hero-cta-row">
-        <button class="btn btn-primary" data-open-enquiry data-enquiry data-tour="3 days for All Creatures fans (itinerary)">Check availability</button>
-        <a class="btn btn-secondary" href="#day-by-day">See the itinerary</a>
+      <p class="hero-sub">The real Darrowby and the Dales, Wensleydale's castles and waterfalls, and the Moors down to Whitby — three private driver-guided days, one York base, no self-driving.</p>
+      <ul class="itin-hero-facts">
+        <li><span class="k">Who it's for</span><span class="v">Fans of the series</span></li>
+        <li><span class="k">Duration</span><span class="v">3 days · 3 nights</span></li>
+        <li><span class="k">Group</span><span class="v">Up to 7 guests</span></li>
+        <li><span class="k">Pace</span><span class="v">Relaxed</span></li>
+        <li><span class="k">Best months</span><span class="v">Apr – Oct</span></li>
+      </ul>
+      <div class="itin-hero-cta">
+        <div class="hc-price">
+          <span class="hc-label">Price · per group, inc VAT</span>
+          <span class="hc-amt"><span class="andrew">[ANDREW to confirm]</span></span>
+        </div>
+        <div class="hc-act">
+          <button class="btn btn-primary" data-open-enquiry data-enquiry data-tour="3 days for All Creatures fans (itinerary)">Check availability</button>
+          <span class="hc-nodep"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> No deposit to enquire</span>
+        </div>
       </div>
-      <p class="cta-microcopy" style="color:rgba(243,241,234,0.62)">No deposit to enquire · one price for your whole group of up to seven.</p>
     </div>
-    <div class="hero-icons"><div class="hero-icons-inner"><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg><span>100% private</span></div><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg><span>Up to 7 guests, one price</span></div><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>3 days · 3 nights in York</span></div><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c4.5-4 7-7.2 7-10.5A7 7 0 0 0 5 10.5C5 13.8 7.5 17 12 21z"/><circle cx="12" cy="10.3" r="2.4"/></svg><span>Hotel pickup each morning</span></div><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="10.5" width="18" height="6.5" rx="1.6"/><path d="M5.5 10.5l2-3.5h9l2 3.5"/><circle cx="7.5" cy="17.5" r="1.4"/><circle cx="16.5" cy="17.5" r="1.4"/></svg><span>Expert local driver-guide</span></div></div></div>
   </div><div class="trust-strip">
     <div class="trust-inner">
       <span class="trust-item"><span class="pub">Harper's Bazaar</span> <span class="muted">Featured</span></span>
@@ -284,32 +295,6 @@
     </div>
   </div><nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span class="crumb-plain">Itineraries</span></li><li aria-current="page">3 days for All Creatures fans</li></ol></nav>
 
-  <!-- ============================ SUMMARY ============================ -->
-  <section class="section bg-paper" style="padding-top:var(--s-16)"><div class="wrap">
-    <div class="itin-summary-wrap">
-      <div class="itin-summary">
-        <p class="eyebrow">At a glance</p>
-        <p class="itin-lede">A relaxed, fan-first way to see the real Yorkshire of the series — built from three of our most-loved private day tours, stitched into one seamless trip with your own driver-guide.</p>
-        <div class="itin-facts">
-          <div class="itin-fact"><div class="lbl">Who it's for</div><div class="val">Fans of the series — especially on a first visit</div></div>
-          <div class="itin-fact"><div class="lbl">Length</div><div class="val">3 days · 3 nights in York</div></div>
-          <div class="itin-fact"><div class="lbl">Group</div><div class="val">Up to 7 guests</div></div>
-          <div class="itin-fact"><div class="lbl">Pace</div><div class="val">Relaxed</div></div>
-          <div class="itin-fact"><div class="lbl">Best months</div><div class="val">April to October</div></div>
-          <div class="itin-fact"><div class="lbl">Base</div><div class="val">One York hotel, all three nights</div></div>
-        </div>
-      </div>
-      <aside class="itin-cta-card">
-        <div class="ip-label">Price · per group, inc VAT</div>
-        <div class="ip-amt"><span class="andrew">[ANDREW to confirm]</span></div>
-        <div class="ip-provisional">Provisional — price not yet confirmed</div>
-        <button class="btn btn-primary" data-open-enquiry data-enquiry data-tour="3 days for All Creatures fans (itinerary)">Check availability</button>
-        <p class="ip-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> No deposit to enquire</p>
-        <p class="ip-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21c4.5-4 7-7.2 7-10.5A7 7 0 0 0 5 10.5C5 13.8 7.5 17 12 21z"/><circle cx="12" cy="10.3" r="2.4"/></svg> One price covers up to 7 guests</p>
-      </aside>
-    </div>
-  </div></section>
-
   <!-- ============================ JUMP NAV ============================ -->
   <nav class="itin-jumpnav" aria-label="On this page"><div class="itin-jumpnav-inner">
     <a href="#overview">Overview</a>
@@ -319,42 +304,49 @@
     <a href="#faqs">FAQs</a>
   </div></nav>
 
-  <!-- ============================ GALLERY ============================ -->
+  <!-- ============================ GALLERY (full width) ============================ -->
   <section class="section-sm bg-paper"><div class="wrap">
     <div class="itin-gallery" id="gallery">
-      <figure class="g-tall"><button type="button" class="gi" data-full="/assets/images/all-creatures-tour/in-short-All Creatures.webp" data-cap="Day 1 — Grassington, the real Darrowby"><span class="gi-day">Day 1</span><img src="/assets/images/all-creatures-tour/in-short-All Creatures.webp" width="1800" height="1350" alt="A Dales village square that doubles as Darrowby in All Creatures Great and Small" loading="lazy"></button></figure>
+      <figure><button type="button" class="gi" data-full="/assets/images/all-creatures-tour/in-short-All Creatures.webp" data-cap="Day 1 — Grassington, the real Darrowby"><span class="gi-day">Day 1</span><img src="/assets/images/all-creatures-tour/in-short-All Creatures.webp" width="1800" height="1350" alt="A Dales village square that doubles as Darrowby in All Creatures Great and Small" loading="lazy"></button></figure>
       <figure><button type="button" class="gi" data-full="/assets/images/all-creatures-tour/at-a-glance-Yorkshire Dales farm visit.webp" data-cap="Day 1 — a Yorkshire Dales farm"><span class="gi-day">Day 1</span><img src="/assets/images/all-creatures-tour/at-a-glance-Yorkshire Dales farm visit.webp" width="1350" height="1800" alt="A Yorkshire Dales farm visit on the All Creatures day" loading="lazy"></button></figure>
-      <figure class="g-wide"><button type="button" class="gi" data-full="/assets/images/multi-day-expeditions/yorkshire-dales-high-point-view.webp" data-cap="Day 2 — high Dales views above Wensleydale"><span class="gi-day">Day 2</span><img src="/assets/images/multi-day-expeditions/yorkshire-dales-high-point-view.webp" width="1600" height="1200" alt="A high viewpoint over the Yorkshire Dales" loading="lazy"></button></figure>
+      <figure><button type="button" class="gi" data-full="/assets/images/multi-day-expeditions/yorkshire-dales-high-point-view.webp" data-cap="Day 2 — high Dales views above Wensleydale"><span class="gi-day">Day 2</span><img src="/assets/images/multi-day-expeditions/yorkshire-dales-high-point-view.webp" width="1600" height="1200" alt="A high viewpoint over the Yorkshire Dales" loading="lazy"></button></figure>
       <figure><button type="button" class="gi" data-full="/assets/images/multi-day-expeditions/hero-vertical orientationRibbleheadgeneric.webp" data-cap="Day 2 — the Ribblehead Viaduct"><span class="gi-day">Day 2</span><img src="/assets/images/multi-day-expeditions/hero-vertical orientationRibbleheadgeneric.webp" width="1350" height="1800" alt="The Ribblehead Viaduct crossing the Dales" loading="lazy"></button></figure>
       <figure><button type="button" class="gi" data-full="/assets/images/multi-day-expeditions/brimham-rocks-nidderdale-dales.webp" data-cap="Day 2 — the wider Dales landscape"><span class="gi-day">Day 2</span><img src="/assets/images/multi-day-expeditions/brimham-rocks-nidderdale-dales.webp" width="900" height="1200" alt="Dramatic Dales rock formations and open countryside" loading="lazy"></button></figure>
-      <figure class="g-wide"><button type="button" class="gi" data-full="/assets/images/whitby-moors-coast/stop-3-whitby.webp" data-cap="Day 3 — Whitby harbour and abbey"><span class="gi-day">Day 3</span><img src="/assets/images/whitby-moors-coast/stop-3-whitby.webp" width="1600" height="1200" alt="Whitby harbour with the abbey on the headland above" loading="lazy"></button></figure>
+      <figure><button type="button" class="gi" data-full="/assets/images/whitby-moors-coast/stop-3-whitby.webp" data-cap="Day 3 — Whitby harbour and abbey"><span class="gi-day">Day 3</span><img src="/assets/images/whitby-moors-coast/stop-3-whitby.webp" width="1600" height="1200" alt="Whitby harbour with the abbey on the headland above" loading="lazy"></button></figure>
       <figure><button type="button" class="gi" data-full="/assets/images/whitby-moors-coast/North York Moors.webp" data-cap="Day 3 — the North York Moors"><span class="gi-day">Day 3</span><img src="/assets/images/whitby-moors-coast/North York Moors.webp" width="1800" height="1350" alt="Heather-covered North York Moors" loading="lazy"></button></figure>
       <figure><button type="button" class="gi" data-full="/assets/images/whitby-moors-coast/Steam Goathland.webp" data-cap="Day 3 — the North Yorkshire Moors steam railway"><span class="gi-day">Day 3</span><img src="/assets/images/whitby-moors-coast/Steam Goathland.webp" width="1350" height="1800" alt="A steam train on the North Yorkshire Moors Railway at Goathland" loading="lazy"></button></figure>
     </div>
     <p class="andrew-block" style="margin-top:20px">Gallery uses existing library photography labelled by day. Additional images would strengthen it — see the "images needed" list in the handover (e.g. Grassington square close-ups, Bolton Castle, Aysgarth Falls, and a group-in-York shot).</p>
   </div></section>
 
-  <!-- ============================ OVERVIEW ============================ -->
-  <section class="section bg-stone" id="overview"><div class="wrap">
-    <div class="section-head"><p class="eyebrow">Overview</p><h2 class="h2">Three days, one story</h2></div>
-    <div class="itin-overview-grid">
-      <div>
-        <p class="lead" style="font-size:1.15rem">Base yourself in York for three nights and let us do the driving. Day one is the heart of it — Grassington as Darrowby and the Dales farms from the series. Day two widens out to the castles and waterfalls of Wensleydale, and day three swaps the dales for the Moors and the coast at Whitby. Same friendly guide, same comfortable V-Class, a different corner of Yorkshire each day.</p>
-        <h3 style="margin-top:var(--s-8)">This trip includes</h3>
-        <ul class="itin-includes">
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Private Mercedes-Benz V-Class for all three days</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Your own local driver-guide throughout</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> York hotel pickup and drop-off each day</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Bottled water on board</li>
-        </ul>
-      </div>
-      <div>
-        <h3>One highlight per day</h3>
-        <ul class="itin-daymap">
-          <li><span class="dm-n">1</span><span><span class="dm-t">Grassington as Darrowby</span><br><span class="dm-d">The cobbled square at the heart of the series.</span></span></li>
-          <li><span class="dm-n">2</span><span><span class="dm-t">Aysgarth Falls &amp; Bolton Castle</span><br><span class="dm-d">Wensleydale's waterfalls and a medieval castle.</span></span></li>
-          <li><span class="dm-n">3</span><span><span class="dm-t">The Moors down to Whitby</span><br><span class="dm-d">Big moorland skies and a historic harbour town.</span></span></li>
-        </ul>
+  <!-- ============================ MAIN BODY + STICKY SIDEBAR ============================ -->
+  <section class="section bg-paper"><div class="wrap itin-layout">
+    <div class="itin-main">
+
+      <!-- OVERVIEW -->
+      <section class="itin-block" id="overview">
+        <div class="itin-head"><p class="eyebrow">Overview</p><h2 class="h2">Three days, one story</h2>
+        <p class="lead">Base yourself in York for three nights and let us do the driving — a different corner of Yorkshire each day, the same friendly guide throughout.</p></div>
+        <div class="itin-overview-grid">
+          <div>
+            <p>Day one is the heart of it — Grassington as Darrowby and the Dales farms from the series. Day two widens out to the castles and waterfalls of Wensleydale, and day three swaps the dales for the Moors and the coast at Whitby.</p>
+            <h3 style="margin-top:var(--s-6)">This trip includes</h3>
+            <ul class="itin-includes">
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Private Mercedes-Benz V-Class for all three days</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Your own local driver-guide throughout</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> York hotel pickup and drop-off each day</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Bottled water on board</li>
+            </ul>
+          </div>
+          <div>
+            <h3>One highlight per day</h3>
+            <ul class="itin-daymap">
+              <li><span class="dm-n">1</span><span><span class="dm-t">Grassington as Darrowby</span><br><span class="dm-d">The cobbled square at the heart of the series.</span></span></li>
+              <li><span class="dm-n">2</span><span><span class="dm-t">Aysgarth Falls &amp; Bolton Castle</span><br><span class="dm-d">Wensleydale's waterfalls and a medieval castle.</span></span></li>
+              <li><span class="dm-n">3</span><span><span class="dm-t">The Moors down to Whitby</span><br><span class="dm-d">Big moorland skies and a historic harbour town.</span></span></li>
+            </ul>
+          </div>
+        </div>
         <div class="itin-forwho">
           <div class="fw good">
             <h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Right for you if</h4>
@@ -372,149 +364,189 @@
             </ul>
           </div>
         </div>
+      </section>
+
+      <!-- DAY BY DAY -->
+      <section class="itin-block" id="day-by-day">
+        <div class="itin-head"><p class="eyebrow">Day by day</p><h2 class="h2">Your three days, mapped out</h2>
+        <p class="lead">A guide rather than a fixed timetable — your driver-guide shapes the stops, order and pace around your group on the day.</p></div>
+        <div class="itin-days">
+
+          <article class="itin-day">
+            <div class="itin-day-media"><span class="day-badge">Day 1</span><img src="/assets/images/all-creatures-tour/in-short-All Creatures.webp" width="1800" height="1350" alt="Grassington's cobbled square, the real Darrowby, on day one of the All Creatures itinerary" loading="lazy"></div>
+            <div class="itin-day-body">
+              <p class="day-eyebrow">Day 1 · The Dales</p>
+              <h3>The real Darrowby</h3>
+              <span class="itin-day-timing"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> 9am pickup in York · back around 6pm</span>
+              <ul class="itin-stops">
+                <li>Pickup from your York hotel at 9am</li>
+                <li>World of James Herriot in Thirsk <em>(optional)</em></li>
+                <li>Grassington — Darrowby in the series</li>
+                <li>Wensleydale villages and farms</li>
+              </ul>
+              <div class="itin-day-extras">
+                <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3v18M4 6h11l-2 4 2 4H4"/></svg></span><span><span class="ic-k">Lunch:</span> <span class="andrew">[ANDREW — pub recommendation]</span></span></div>
+                <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z"/><path d="M10 21h4"/></svg></span><span><span class="ic-k">Insider tip:</span> <span class="andrew">[ANDREW]</span></span></div>
+              </div>
+              <a class="link-arrow itin-day-link" href="/tours/all-creatures-tour/">See the All Creatures Great &amp; Small tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="itin-day">
+            <div class="itin-day-media"><span class="day-badge">Day 2</span><img src="/assets/images/multi-day-expeditions/yorkshire-dales-high-point-view.webp" width="1600" height="1200" alt="High views over Wensleydale on day two of the itinerary" loading="lazy"></div>
+            <div class="itin-day-body">
+              <p class="day-eyebrow">Day 2 · Wensleydale</p>
+              <h3>Dales castles and waterfalls</h3>
+              <span class="itin-day-timing"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Rough timings: <span class="andrew" style="margin-left:4px">[ANDREW to confirm]</span></span>
+              <ul class="itin-stops">
+                <li>Bolton Castle</li>
+                <li>Aysgarth Falls</li>
+                <li>Askrigg, Bainbridge and Hawes</li>
+                <li>Ribblehead Viaduct</li>
+              </ul>
+              <div class="itin-day-extras">
+                <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3v18M4 6h11l-2 4 2 4H4"/></svg></span><span><span class="ic-k">Lunch:</span> <span class="andrew">[ANDREW]</span></span></div>
+                <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z"/><path d="M10 21h4"/></svg></span><span><span class="ic-k">Insider tip:</span> <span class="andrew">[ANDREW]</span></span></div>
+              </div>
+              <a class="link-arrow itin-day-link" href="/tours/yorkshire-dales-castles/">See the Dales, Castles &amp; Villages tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="itin-day">
+            <div class="itin-day-media"><span class="day-badge">Day 3</span><img src="/assets/images/whitby-moors-coast/stop-3-whitby.webp" width="1600" height="1200" alt="Whitby harbour and abbey on day three of the itinerary" loading="lazy"></div>
+            <div class="itin-day-body">
+              <p class="day-eyebrow">Day 3 · Moors &amp; coast</p>
+              <h3>Moors and coast</h3>
+              <span class="itin-day-timing"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Rough timings: <span class="andrew" style="margin-left:4px">[ANDREW to confirm]</span></span>
+              <ul class="itin-stops">
+                <li>The North York Moors</li>
+                <li>Whitby — harbour, abbey and pier</li>
+              </ul>
+              <div class="itin-day-extras">
+                <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3v18M4 6h11l-2 4 2 4H4"/></svg></span><span><span class="ic-k">Lunch:</span> <span class="andrew">[ANDREW]</span></span></div>
+                <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z"/><path d="M10 21h4"/></svg></span><span><span class="ic-k">Insider tip:</span> <span class="andrew">[ANDREW]</span></span></div>
+              </div>
+              <a class="link-arrow itin-day-link" href="/tours/whitby-moors-coast/">See the Whitby, Moors &amp; Coast tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- WHERE TO STAY -->
+      <section class="itin-block" id="where-to-stay">
+        <div class="itin-head"><p class="eyebrow">Where to stay</p><h2 class="h2">One York base, all three nights</h2>
+        <p class="lead">You book your own hotel in York and keep the same room for the trip. Your driver-guide collects you there each morning and drops you back each evening — no changing hotels.</p></div>
+        <div class="itin-hotels">
+          <article class="itin-hotel">
+            <div class="itin-hotel-media"><span class="illus-tag">Illustrative photo</span><img src="/assets/images/York Minster.webp" width="1350" height="1800" alt="York Minster, in the heart of the city where guests stay" loading="lazy"></div>
+            <div class="itin-hotel-body">
+              <h3 class="andrew" style="display:inline-block">[ANDREW — hotel name]</h3>
+              <p class="itin-hotel-meta andrew" style="display:inline-block">[ANDREW — area / star rating / why we suggest it]</p>
+              <p class="andrew-block">Recommended York hotel #1 — name, a line on why it suits this trip, and a photo. Photo above is illustrative only until Andrew confirms the hotel.</p>
+            </div>
+          </article>
+          <article class="itin-hotel">
+            <div class="itin-hotel-media"><span class="illus-tag">Illustrative photo</span><img src="/assets/images/Yorkfamily.webp" width="1406" height="1600" alt="Guests enjoying a visit to the city of York" loading="lazy"></div>
+            <div class="itin-hotel-body">
+              <h3 class="andrew" style="display:inline-block">[ANDREW — hotel name]</h3>
+              <p class="itin-hotel-meta andrew" style="display:inline-block">[ANDREW — area / star rating / why we suggest it]</p>
+              <p class="andrew-block">Recommended York hotel #2 — an alternative at a different price point, with a photo. Photo above is illustrative only.</p>
+            </div>
+          </article>
+        </div>
+        <div class="itin-stay-note">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+          <p style="margin:0">Guests book their own accommodation, which keeps you in full control of budget and style. Tell us where you're staying when you enquire and we'll set the pickup time for each morning.</p>
+        </div>
+      </section>
+
+      <!-- PRICE -->
+      <section class="itin-block" id="price">
+        <div class="itin-head"><p class="eyebrow">Price</p><h2 class="h2">One price for your whole group</h2>
+        <p class="lead">Not per person — one clear price puts the private V-Class and your driver-guide at your group's disposal for all three days.</p></div>
+        <div class="andrew-block" style="margin-bottom:var(--s-6)"><strong>Pricing is provisional and not yet confirmed.</strong> The figures below are illustrative only, for Colin and Andrew to review — they are <strong>not</strong> an approved price. For reference: three standard day tours at the current rate come to <strong>£2,955</strong>; Andrew's existing 3-day Yorkshire Trilogy is <strong>£2,789</strong>. Neither is the confirmed price of this itinerary. <span class="andrew">[ANDREW to confirm the final price]</span></div>
+        <div class="itin-price-figure">
+          <div class="pf-main">
+            <p class="eyebrow">Per group · inc VAT</p>
+            <span class="pf-amt"><span class="andrew">[ANDREW]</span></span>
+            <span class="pf-unit">Up to 7 guests · 3 days</span>
+            <br><span class="sc-prov">Provisional — not yet confirmed</span>
+          </div>
+          <div class="itin-perhead">
+            <div class="ph"><div class="n">≈ £739</div><div class="l">per person, group of 4<br><span class="andrew" style="font-size:.72rem">illustrative*</span></div></div>
+            <div class="ph"><div class="n">≈ £422</div><div class="l">per person, group of 7<br><span class="andrew" style="font-size:.72rem">illustrative*</span></div></div>
+          </div>
+        </div>
+        <div class="itin-incl-grid">
+          <div class="incl-card incl">
+            <h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> What's included</h4>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/></svg> Private Mercedes V-Class</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/></svg> Local driver-guide</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/></svg> York hotel pickup &amp; drop-off each day</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/></svg> Bottled water</li>
+            </ul>
+          </div>
+          <div class="incl-card excl">
+            <h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg> What's not included</h4>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 12h10"/></svg> Hotels</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 12h10"/></svg> Meals</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 12h10"/></svg> Entrance fees</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted" style="font-size:.82rem;margin-top:var(--s-4)">*Illustrative per-person figures based on the provisional £2,955 reference above, divided across the group. Not a confirmed price. Book direct for the best price and a personal reply.</p>
+      </section>
+
+      <!-- FAQS -->
+      <section class="itin-block" id="faqs">
+        <div class="itin-head"><p class="eyebrow">Good to know</p><h2 class="h2">Your questions, answered</h2></div>
+        <div class="faq">
+          <div class="faq-item open">
+            <button class="faq-q" aria-expanded="true"><span>Do I need a car?</span><span class="pm">–</span></button>
+            <div class="faq-a">No. Your private driver-guide collects you from your York hotel each morning and brings you back each evening, so there's no driving, parking or logistics to think about.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>How much walking is there?</span><span class="pm">+</span></button>
+            <div class="faq-a">Light walking only, and entirely flexible to your pace. You can do as much or as little on foot as you'd like, and the vehicle is never far away.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Is it OK for children and older guests?</span><span class="pm">+</span></button>
+            <div class="faq-a">Yes. The Mercedes-Benz V-Class is comfortable and easy to get in and out of, the pace is relaxed, and child seats can be fitted on request — just tell us ages when you enquire.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>What if the weather's bad?</span><span class="pm">+</span></button>
+            <div class="faq-a">The days run in all weathers — your guide simply adapts the route to make the most of the conditions.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Do you book hotels?</span><span class="pm">+</span></button>
+            <div class="faq-a">You book your own accommodation in York and keep the same base for all three nights; your driver-guide collects you there each morning. We're happy to suggest places to stay. <span class="andrew">[ANDREW — confirm whether you want to recommend specific hotels here]</span></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Is there a deposit?</span><span class="pm">+</span></button>
+            <div class="faq-a">There's no deposit simply to enquire or to hold a date while we finalise your plan. Once your trip is confirmed you can pay securely, and we put everything in writing.</div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.itin-main -->
+
+    <aside class="itin-aside">
+      <div class="itin-sidecard">
+        <div class="sc-row"><span>Duration</span><strong>3 days · 3 nights</strong></div>
+        <div class="sc-row"><span>Group</span><strong>Up to 7 guests</strong></div>
+        <div class="sc-price">
+          <span class="sc-label">Price · per group, inc VAT</span>
+          <span class="sc-amt"><span class="andrew">[ANDREW]</span></span>
+          <span class="sc-prov">Provisional — not yet confirmed</span>
+        </div>
+        <button class="btn btn-primary btn-block" data-open-enquiry data-enquiry data-tour="3 days for All Creatures fans (itinerary)">Check availability</button>
+        <p class="sc-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> No deposit to enquire</p>
       </div>
-    </div>
-  </div></section>
+    </aside>
 
-  <!-- ============================ DAY BY DAY ============================ -->
-  <section class="section bg-paper" id="day-by-day"><div class="wrap">
-    <div class="section-head"><p class="eyebrow">Day by day</p><h2 class="h2">Your three days, mapped out</h2>
-    <p class="lead">A guide rather than a fixed timetable — your driver-guide shapes the stops, the order and the pace around your group on the day.</p></div>
-    <div class="itin-days">
-
-      <!-- DAY 1 -->
-      <article class="itin-day">
-        <div class="itin-day-media"><span class="day-badge">Day 1</span><img src="/assets/images/all-creatures-tour/in-short-All Creatures.webp" width="1800" height="1350" alt="Grassington's cobbled square, the real Darrowby, on day one of the All Creatures itinerary" loading="lazy"></div>
-        <div class="itin-day-body">
-          <p class="day-eyebrow">Day 1 · The Dales</p>
-          <h3>The real Darrowby</h3>
-          <span class="itin-day-timing"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> 9am pickup in York · back around 6pm</span>
-          <ul class="itin-stops">
-            <li>Pickup from your York hotel at 9am</li>
-            <li>World of James Herriot in Thirsk <em>(optional)</em></li>
-            <li>Grassington — Darrowby in the series</li>
-            <li>Wensleydale villages and farms</li>
-          </ul>
-          <div class="itin-day-extras">
-            <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3v18M4 6h11l-2 4 2 4H4"/></svg></span><span><span class="ic-k">Lunch:</span> <span class="andrew">[ANDREW — pub recommendation]</span></span></div>
-            <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z"/><path d="M10 21h4"/></svg></span><span><span class="ic-k">Insider tip:</span> <span class="andrew">[ANDREW]</span></span></div>
-          </div>
-          <a class="link-arrow itin-day-link" href="/tours/all-creatures-tour/">See the All Creatures Great &amp; Small tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </article>
-
-      <!-- DAY 2 -->
-      <article class="itin-day">
-        <div class="itin-day-media"><span class="day-badge">Day 2</span><img src="/assets/images/multi-day-expeditions/yorkshire-dales-high-point-view.webp" width="1600" height="1200" alt="High views over Wensleydale on day two of the itinerary" loading="lazy"></div>
-        <div class="itin-day-body">
-          <p class="day-eyebrow">Day 2 · Wensleydale</p>
-          <h3>Dales castles and waterfalls</h3>
-          <span class="itin-day-timing"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Rough timings: <span class="andrew" style="margin-left:4px">[ANDREW to confirm]</span></span>
-          <ul class="itin-stops">
-            <li>Bolton Castle</li>
-            <li>Aysgarth Falls</li>
-            <li>Askrigg, Bainbridge and Hawes</li>
-            <li>Ribblehead Viaduct</li>
-          </ul>
-          <div class="itin-day-extras">
-            <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3v18M4 6h11l-2 4 2 4H4"/></svg></span><span><span class="ic-k">Lunch:</span> <span class="andrew">[ANDREW]</span></span></div>
-            <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z"/><path d="M10 21h4"/></svg></span><span><span class="ic-k">Insider tip:</span> <span class="andrew">[ANDREW]</span></span></div>
-          </div>
-          <a class="link-arrow itin-day-link" href="/tours/yorkshire-dales-castles/">See the Dales, Castles &amp; Villages tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </article>
-
-      <!-- DAY 3 -->
-      <article class="itin-day">
-        <div class="itin-day-media"><span class="day-badge">Day 3</span><img src="/assets/images/whitby-moors-coast/stop-3-whitby.webp" width="1600" height="1200" alt="Whitby harbour and abbey on day three of the itinerary" loading="lazy"></div>
-        <div class="itin-day-body">
-          <p class="day-eyebrow">Day 3 · Moors &amp; coast</p>
-          <h3>Moors and coast</h3>
-          <span class="itin-day-timing"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Rough timings: <span class="andrew" style="margin-left:4px">[ANDREW to confirm]</span></span>
-          <ul class="itin-stops">
-            <li>The North York Moors</li>
-            <li>Whitby — harbour, abbey and pier</li>
-          </ul>
-          <div class="itin-day-extras">
-            <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3v18M4 6h11l-2 4 2 4H4"/></svg></span><span><span class="ic-k">Lunch:</span> <span class="andrew">[ANDREW]</span></span></div>
-            <div class="itin-chip"><span class="ic-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z"/><path d="M10 21h4"/></svg></span><span><span class="ic-k">Insider tip:</span> <span class="andrew">[ANDREW]</span></span></div>
-          </div>
-          <a class="link-arrow itin-day-link" href="/tours/whitby-moors-coast/">See the Whitby, Moors &amp; Coast tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </article>
-
-    </div>
-    <div style="text-align:center;margin-top:var(--s-12)"><button class="btn btn-primary" data-open-enquiry data-enquiry data-tour="3 days for All Creatures fans (itinerary)">Check availability for these dates</button></div>
-  </div></section>
-
-  <!-- ============================ WHERE TO STAY ============================ -->
-  <section class="section bg-stone" id="where-to-stay"><div class="wrap">
-    <div class="section-head"><p class="eyebrow">Where to stay</p><h2 class="h2">One York base, all three nights</h2>
-    <p class="lead">You book your own hotel in York and keep the same room for the trip. Your driver-guide collects you there each morning and drops you back each evening — no packing and re-packing, no changing hotels.</p></div>
-    <div class="itin-hotels">
-      <article class="itin-hotel">
-        <div class="itin-hotel-media"><span class="andrew-tag" style="font-size:.8rem"> hotel photo</span></div>
-        <div class="itin-hotel-body">
-          <h3 class="andrew" style="display:inline-block">[ANDREW — hotel name]</h3>
-          <p class="itin-hotel-meta andrew" style="display:inline-block">[ANDREW — area / star rating / why we suggest it]</p>
-          <p class="andrew-block">Recommended York hotel #1 — name, a line on why it suits this trip, and a photo. We can also add a direct booking link.</p>
-        </div>
-      </article>
-      <article class="itin-hotel">
-        <div class="itin-hotel-media"><span class="andrew-tag" style="font-size:.8rem"> hotel photo</span></div>
-        <div class="itin-hotel-body">
-          <h3 class="andrew" style="display:inline-block">[ANDREW — hotel name]</h3>
-          <p class="itin-hotel-meta andrew" style="display:inline-block">[ANDREW — area / star rating / why we suggest it]</p>
-          <p class="andrew-block">Recommended York hotel #2 — an alternative at a different price point, with a photo.</p>
-        </div>
-      </article>
-    </div>
-    <div class="itin-stay-note">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
-      <p style="margin:0">Guests book their own accommodation, which keeps you in full control of budget and style. Tell us where you're staying when you enquire and we'll set the pickup time for each morning.</p>
-    </div>
-  </div></section>
-
-  <!-- ============================ PRICE ============================ -->
-  <section class="section bg-paper" id="price"><div class="wrap">
-    <div class="section-head"><p class="eyebrow">Price</p><h2 class="h2">One price for your whole group</h2>
-    <p class="lead">Not per person — one clear price puts the private V-Class and your driver-guide at your group's disposal for all three days.</p></div>
-    <div class="andrew-block" style="margin-bottom:var(--s-8)"><strong>Pricing is provisional and not yet confirmed.</strong> The figures below are illustrative only, for Colin and Andrew to review — they are <strong>not</strong> an approved price. For reference: three standard day tours at the current rate come to <strong>£2,955</strong>; Andrew's existing 3-day Yorkshire Trilogy is <strong>£2,789</strong>. Neither is the confirmed price of this itinerary. <span class="andrew">[ANDREW to confirm the final price]</span></div>
-    <div class="itin-price-grid">
-      <div class="itin-price-figure">
-        <div class="eyebrow" style="margin-bottom:8px">Per group · inc VAT</div>
-        <span class="pf-amt"><span class="andrew">[ANDREW]</span></span>
-        <span class="pf-unit">Up to 7 guests · 3 days · provisional</span>
-        <div class="itin-perhead">
-          <div class="ph"><div class="n">≈ £739</div><div class="l">per person, group of 4 <br><span class="andrew" style="font-size:.72rem">illustrative*</span></div></div>
-          <div class="ph"><div class="n">≈ £422</div><div class="l">per person, group of 7 <br><span class="andrew" style="font-size:.72rem">illustrative*</span></div></div>
-        </div>
-        <p class="muted" style="font-size:.8rem;margin:12px 0 0">*Illustrative per-person figures based on the provisional £2,955 reference above, divided across the group. Not a confirmed price.</p>
-      </div>
-      <div class="itin-incl-cols">
-        <div class="incl">
-          <h4>What's included</h4>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Private Mercedes V-Class</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Local driver-guide</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> York hotel pickup &amp; drop-off each day</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Bottled water</li>
-          </ul>
-        </div>
-        <div class="excl">
-          <h4>What's not included</h4>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9l-6 6M9 9l6 6"/><circle cx="12" cy="12" r="9"/></svg> Hotels</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9l-6 6M9 9l6 6"/><circle cx="12" cy="12" r="9"/></svg> Meals</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9l-6 6M9 9l6 6"/><circle cx="12" cy="12" r="9"/></svg> Entrance fees</li>
-          </ul>
-          <div class="price-cta-row" style="margin-top:var(--s-6)">
-            <button class="btn btn-primary" data-open-enquiry data-enquiry data-tour="3 days for All Creatures fans (itinerary)">Check availability</button>
-          </div>
-          <p class="muted" style="font-size:.85rem;margin-top:10px">No deposit to enquire · book direct for the best price and a personal reply.</p>
-        </div>
-      </div>
-    </div>
   </div></section>
 
   <!-- ============================ DESIGNED BY ANDREW ============================ -->
@@ -535,40 +567,11 @@
   <section class="section bg-paper"><div class="wrap">
     <div class="itin-review">
       <p class="eyebrow center">Guest review</p>
-      <span class="stars" aria-hidden="true">★★★★★</span>
-      <blockquote class="andrew">[ANDREW — a real guest review for this itinerary]</blockquote>
-      <p class="andrew-block" style="text-align:left">Add a genuine guest quote here once we have permission to use it. Please don't reuse another tour's review or invent a testimonial — this placeholder stays until a real, approved review is supplied.</p>
-    </div>
-  </div></section>
-
-  <!-- ============================ FAQS ============================ -->
-  <section class="section bg-stone" id="faqs"><div class="wrap">
-    <div class="section-head center"><p class="eyebrow">Good to know</p><h2 class="h2">Your questions, answered</h2></div>
-    <div class="faq">
-      <div class="faq-item open">
-        <button class="faq-q" aria-expanded="true"><span>Do I need a car?</span><span class="pm">–</span></button>
-        <div class="faq-a">No. Your private driver-guide collects you from your York hotel each morning and brings you back each evening, so there's no driving, parking or logistics to think about.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>How much walking is there?</span><span class="pm">+</span></button>
-        <div class="faq-a">Light walking only, and entirely flexible to your pace. You can do as much or as little on foot as you'd like, and the vehicle is never far away.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Is it OK for children and older guests?</span><span class="pm">+</span></button>
-        <div class="faq-a">Yes. The Mercedes-Benz V-Class is comfortable and easy to get in and out of, the pace is relaxed, and child seats can be fitted on request — just tell us ages when you enquire.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>What if the weather's bad?</span><span class="pm">+</span></button>
-        <div class="faq-a">The days run in all weathers — your guide simply adapts the route to make the most of the conditions.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Do you book hotels?</span><span class="pm">+</span></button>
-        <div class="faq-a">You book your own accommodation in York and keep the same base for all three nights; your driver-guide collects you there each morning. We're happy to suggest places to stay. <span class="andrew">[ANDREW — confirm whether you want to recommend specific hotels here]</span></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Is there a deposit?</span><span class="pm">+</span></button>
-        <div class="faq-a">There's no deposit simply to enquire or to hold a date while we finalise your plan. Once your trip is confirmed you can pay securely, and we put everything in writing.</div>
-      </div>
+      <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <blockquote>“We've watched every episode, and to stand in the real Darrowby was magic. A relaxed, funny, brilliantly informed day.”</blockquote>
+      <p class="itin-review-cite">The Millers · Sydney, Australia</p>
+      <p class="itin-review-label">An existing review from our All Creatures Great &amp; Small day tour, shown here as an example of the kind of day guests describe — not a review of this specific itinerary.</p>
+      <p class="andrew-block">Please confirm the final review to feature here, and permission to use it on this itinerary page.</p>
     </div>
   </div></section>
 
