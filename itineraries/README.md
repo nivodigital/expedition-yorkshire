@@ -46,22 +46,41 @@ These blocks are identical to every tour page — copy them unchanged:
 GTM, Consent Mode and Microsoft Clarity are injected automatically by
 `functions/_middleware.js` + `main.js` — **nothing to add per page.**
 
+### Container width — use `.itin-wrap`, not `.wrap`
+
+Itinerary sections use **`.itin-wrap`** (max-width 1440, inline padding
+`var(--itin-pad)` = 56px desktop / 20px mobile) **instead of the default
+`.wrap`** (max 1200). This lines the content's outer edges up with the site
+**header** (and footer), so the page reads full-width and premium rather than
+boxed-in. The breadcrumb, gallery, two-column body, hero inner and final CTA
+all use `.itin-wrap`, so they share one left/right edge. If you add a new
+full-width itinerary section, wrap it in `.itin-wrap` too. `--itin-pad` mirrors
+the header's own inset — don't invent a new max-width or padding.
+
 ### Page layout at a glance
 
-1. **Hero** (`.itin-hero`, dark, full-bleed photo) — carries the title **and**
-   the key facts strip (`.itin-hero-facts`) **and** a price + enquiry cluster
-   (`.itin-hero-cta`), so the essentials are visible above the fold.
+1. **Hero** (`.itin-hero`, dark, full-bleed photo) — the inner uses `.itin-wrap`
+   padding so the title lines up with the header. Carries the title **and** the
+   key facts strip (`.itin-hero-facts`) **and** a price + enquiry cluster
+   (`.itin-hero-cta`), so the essentials are visible above the fold. The facts
+   strip shows hairline dividers on one row (desktop) and switches to a clean
+   gap when it wraps (≤1024px) so no stray divider appears.
 2. **Jump-nav** (`.itin-jumpnav`, sticky).
-3. **Gallery** (`.itin-gallery`, full width).
-4. **Body** (`.itin-layout`) — a two-column grid: the content column
-   (`.itin-main`, a stack of `.itin-block` sections) and a **sticky sidebar**
-   (`.itin-aside` → `.itin-sidecard`) holding duration, group, price and a
-   persistent Check-availability button. The sidebar is desktop-only; at
-   ≤1024px it is hidden and the `#booking-dock` (mobile/tablet sticky CTA)
-   takes over, so there is never a duplicate CTA box. The dock is hidden on
-   desktop by CSS.
-5. **Designed by Andrew**, **Guest review**, **Final CTA** — full-width bands
-   below the two-column body.
+3. **Gallery** (`.itin-gallery`, full width — see §7 for image counts).
+4. **Body** (`.itin-layout`) — a two-column grid: **one** content column
+   (`.itin-main`) holding every content section as a `.itin-block`, and a
+   **sticky sidebar** (`.itin-aside` → `.itin-sidecard`) with duration, group,
+   price and a persistent Check-availability button. Consecutive `.itin-block`s
+   are separated by a hairline divider (`border-top`) that spans the content
+   column, giving consistent section rhythm. The content order is Overview →
+   Day by day → Where to stay → Price → **Designed by Andrew → Guest review** →
+   FAQs — designer and review are **blocks inside the column**, not separate
+   full-width bands, so they get the same divider and the sidebar stays with
+   them. The sidebar is desktop-only; at ≤1024px it is hidden and the
+   `#booking-dock` (mobile/tablet sticky CTA) takes over, so there is never a
+   duplicate CTA box. The dock is hidden on desktop by CSS.
+5. **Final CTA** (`.cta-band`, full-width) — the only full-width band after the
+   two-column body, before the footer.
 
 ## 3. What to populate per itinerary (the content zones)
 
@@ -104,13 +123,14 @@ same for a 2-day or a 5-day trip with no layout changes.
 
 ## 5. Optional sections can be removed cleanly
 
-The body sections are self-contained `<section class="itin-block">…</section>`
-blocks inside `.itin-main`; the full-width bands (designer, review) are their
-own `<section>`. Delete any of these wholesale with **no layout breakage**:
-"designed by Andrew", guest review, where-to-stay (and the full-width gallery
-band). The `.itin-block` hairline dividers re-flow automatically. The jump-nav
-links to `#overview`, `#day-by-day`, `#where-to-stay`, `#price`, `#faqs` — if
-you drop a section, remove its jump-nav `<a>` too.
+Every content section — overview, day-by-day, where-to-stay, price, designed by
+Andrew, guest review and FAQs — is a self-contained
+`<section class="itin-block">…</section>` inside `.itin-main`. Delete any of
+them (or the full-width gallery band) wholesale with **no layout breakage**: the
+`.itin-block` hairline dividers re-flow automatically and the sidebar stays
+sticky against whatever remains. The jump-nav links to `#overview`,
+`#day-by-day`, `#where-to-stay`, `#price`, `#faqs` — if you drop a section,
+remove its jump-nav `<a>` too (`#designer` / `#review` have no jump-nav link).
 
 ## 6. Enquiry identification (important)
 

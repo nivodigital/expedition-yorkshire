@@ -26,7 +26,7 @@
   <link rel="preload" as="image" href="/assets/images/all-creatures-tour/hero.webp">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css?v=8">
-  <link rel="stylesheet" href="/assets/css/itinerary.css?v=3">
+  <link rel="stylesheet" href="/assets/css/itinerary.css?v=5">
   <!-- ============================================================
        STRUCTURED DATA (reusable)
        - TouristTrip: itinerary with one itemListElement per day
@@ -293,7 +293,7 @@
       <span class="trust-sep"></span>
       <span class="trust-item">Always private, never shared</span>
     </div>
-  </div><nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span class="crumb-plain">Itineraries</span></li><li aria-current="page">3 days for All Creatures fans</li></ol></nav>
+  </div><nav class="breadcrumbs itin-wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span class="crumb-plain">Itineraries</span></li><li aria-current="page">3 days for All Creatures fans</li></ol></nav>
 
   <!-- ============================ JUMP NAV ============================ -->
   <nav class="itin-jumpnav" aria-label="On this page"><div class="itin-jumpnav-inner">
@@ -305,7 +305,7 @@
   </div></nav>
 
   <!-- ============================ GALLERY (full width) ============================ -->
-  <section class="section-sm bg-paper"><div class="wrap">
+  <section class="section-sm bg-paper"><div class="itin-wrap">
     <div class="itin-gallery" id="gallery">
       <figure><button type="button" class="gi" data-full="/assets/images/all-creatures-tour/in-short-All Creatures.webp" data-cap="Day 1 — Grassington, the real Darrowby"><span class="gi-day">Day 1</span><img src="/assets/images/all-creatures-tour/in-short-All Creatures.webp" width="1800" height="1350" alt="A Dales village square that doubles as Darrowby in All Creatures Great and Small" loading="lazy"></button></figure>
       <figure><button type="button" class="gi" data-full="/assets/images/all-creatures-tour/at-a-glance-Yorkshire Dales farm visit.webp" data-cap="Day 1 — a Yorkshire Dales farm"><span class="gi-day">Day 1</span><img src="/assets/images/all-creatures-tour/at-a-glance-Yorkshire Dales farm visit.webp" width="1350" height="1800" alt="A Yorkshire Dales farm visit on the All Creatures day" loading="lazy"></button></figure>
@@ -320,17 +320,17 @@
   </div></section>
 
   <!-- ============================ MAIN BODY + STICKY SIDEBAR ============================ -->
-  <section class="section bg-paper"><div class="wrap itin-layout">
+  <section class="section bg-paper"><div class="itin-wrap itin-layout">
     <div class="itin-main">
 
       <!-- OVERVIEW -->
       <section class="itin-block" id="overview">
         <div class="itin-head"><p class="eyebrow">Overview</p><h2 class="h2">Three days, one story</h2>
         <p class="lead">Base yourself in York for three nights and let us do the driving — a different corner of Yorkshire each day, the same friendly guide throughout.</p></div>
+        <p class="itin-intro">Day one is the heart of it — Grassington as Darrowby and the Dales farms from the series. Day two widens out to the castles and waterfalls of Wensleydale, and day three swaps the dales for the Moors and the coast at Whitby.</p>
         <div class="itin-overview-grid">
           <div>
-            <p>Day one is the heart of it — Grassington as Darrowby and the Dales farms from the series. Day two widens out to the castles and waterfalls of Wensleydale, and day three swaps the dales for the Moors and the coast at Whitby.</p>
-            <h3 style="margin-top:var(--s-6)">This trip includes</h3>
+            <h3 class="itin-subhead">What's included</h3>
             <ul class="itin-includes">
               <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Private Mercedes-Benz V-Class for all three days</li>
               <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Your own local driver-guide throughout</li>
@@ -339,7 +339,7 @@
             </ul>
           </div>
           <div>
-            <h3>One highlight per day</h3>
+            <h3 class="itin-subhead">One highlight per day</h3>
             <ul class="itin-daymap">
               <li><span class="dm-n">1</span><span><span class="dm-t">Grassington as Darrowby</span><br><span class="dm-d">The cobbled square at the heart of the series.</span></span></li>
               <li><span class="dm-n">2</span><span><span class="dm-t">Aysgarth Falls &amp; Bolton Castle</span><br><span class="dm-d">Wensleydale's waterfalls and a medieval castle.</span></span></li>
@@ -349,7 +349,7 @@
         </div>
         <div class="itin-forwho">
           <div class="fw good">
-            <h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Right for you if</h4>
+            <h3 class="itin-subhead"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Right for you if</h3>
             <ul>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg> You love the series</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg> You'd rather not drive</li>
@@ -357,7 +357,7 @@
             </ul>
           </div>
           <div class="fw less">
-            <h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> Less good if</h4>
+            <h3 class="itin-subhead"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> Less good if</h3>
             <ul>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 12h10"/></svg> You want to move hotels every night</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 12h10"/></svg> You'd rather hike all day</li>
@@ -500,6 +500,32 @@
         <p class="muted" style="font-size:.82rem;margin-top:var(--s-4)">*Illustrative per-person figures based on the provisional £2,955 reference above, divided across the group. Not a confirmed price. Book direct for the best price and a personal reply.</p>
       </section>
 
+      <!-- DESIGNED BY ANDREW -->
+      <section class="itin-block" id="designer">
+        <div class="itin-designer">
+          <div class="itin-designer-photo"><img src="/assets/images/homepage/meet-your-guide-andrew.webp" width="1199" height="1600" alt="Andrew, founder and driver-guide at Expedition Yorkshire" loading="lazy"></div>
+          <div>
+            <p class="eyebrow">Designed by Andrew</p>
+            <blockquote>“This is the trip I'd plan for my own family if they came to see the real Yorkshire of the series.”</blockquote>
+            <p>Andrew founded Expedition Yorkshire to show visitors the county the way a local would — unhurried, off the obvious track, and always private. He drives and guides the days himself, and shapes each one around the people in the vehicle.</p>
+            <p class="andrew-block"><strong>Based on a real trip we ran for…</strong> <span class="andrew">[ANDREW — a line about the guests this itinerary is based on, with their permission]</span></p>
+            <a class="link-arrow" href="/meet-the-guides/">Meet the guides <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- GUEST REVIEW -->
+      <section class="itin-block" id="review">
+        <div class="itin-review">
+          <p class="eyebrow center">Guest review</p>
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>“We've watched every episode, and to stand in the real Darrowby was magic. A relaxed, funny, brilliantly informed day.”</blockquote>
+          <p class="itin-review-cite">The Millers · Sydney, Australia</p>
+          <p class="itin-review-label">An existing review from our All Creatures Great &amp; Small day tour, shown here as an example of the kind of day guests describe — not a review of this specific itinerary.</p>
+          <p class="andrew-block">Please confirm the final review to feature here, and permission to use it on this itinerary page.</p>
+        </div>
+      </section>
+
       <!-- FAQS -->
       <section class="itin-block" id="faqs">
         <div class="itin-head"><p class="eyebrow">Good to know</p><h2 class="h2">Your questions, answered</h2></div>
@@ -549,34 +575,8 @@
 
   </div></section>
 
-  <!-- ============================ DESIGNED BY ANDREW ============================ -->
-  <section class="section bg-stone"><div class="wrap">
-    <div class="itin-designer">
-      <div class="itin-designer-photo"><img src="/assets/images/homepage/meet-your-guide-andrew.webp" width="1199" height="1600" alt="Andrew, founder and driver-guide at Expedition Yorkshire" loading="lazy"></div>
-      <div>
-        <p class="eyebrow">Designed by Andrew</p>
-        <blockquote>“This is the trip I'd plan for my own family if they came to see the real Yorkshire of the series.”</blockquote>
-        <p>Andrew founded Expedition Yorkshire to show visitors the county the way a local would — unhurried, off the obvious track, and always private. He drives and guides the days himself, and shapes each one around the people in the vehicle.</p>
-        <p class="andrew-block"><strong>Based on a real trip we ran for…</strong> <span class="andrew">[ANDREW — a line about the guests this itinerary is based on, with their permission]</span></p>
-        <a class="link-arrow" href="/meet-the-guides/">Meet the guides <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </div></section>
-
-  <!-- ============================ GUEST REVIEW ============================ -->
-  <section class="section bg-paper"><div class="wrap">
-    <div class="itin-review">
-      <p class="eyebrow center">Guest review</p>
-      <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-      <blockquote>“We've watched every episode, and to stand in the real Darrowby was magic. A relaxed, funny, brilliantly informed day.”</blockquote>
-      <p class="itin-review-cite">The Millers · Sydney, Australia</p>
-      <p class="itin-review-label">An existing review from our All Creatures Great &amp; Small day tour, shown here as an example of the kind of day guests describe — not a review of this specific itinerary.</p>
-      <p class="andrew-block">Please confirm the final review to feature here, and permission to use it on this itinerary page.</p>
-    </div>
-  </div></section>
-
   <!-- ============================ FINAL CTA ============================ -->
-  <section class="section cta-band"><div class="wrap">
+  <section class="section cta-band"><div class="itin-wrap">
     <h2>Ready to walk into Darrowby?</h2>
     <div class="hero-cta-row">
       <button class="btn btn-primary" data-open-enquiry data-enquiry data-tour="3 days for All Creatures fans (itinerary)">Check availability</button>
