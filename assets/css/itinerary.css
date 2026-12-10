@@ -1,0 +1,207 @@
+/* =========================================================================
+   Expedition Yorkshire — Itinerary template stylesheet
+   Scoped add-on to styles.css for multi-day itinerary pages.
+   Reuses the "Quiet Moor" tokens and base components (buttons, sections,
+   .wrap, .faq, .hero, footer). Nothing here overrides existing site styles;
+   every selector is itinerary-specific (.itin-*, .andrew) so live pages are
+   unaffected. Load AFTER styles.css, only on itinerary pages.
+   ========================================================================= */
+
+/* ---------- [ANDREW] placeholders ----------
+   Deliberately loud and non-customer-facing so outstanding content is obvious
+   in the demo. Remove the class (and fill the content) to go live. */
+.andrew,
+.andrew-block {
+  --andrew: #94501F;
+  font-family: var(--font-body);
+}
+.andrew {
+  display: inline;
+  background: repeating-linear-gradient(45deg, rgba(181,100,47,0.10) 0 8px, rgba(181,100,47,0.18) 8px 16px);
+  border: 1px dashed var(--andrew);
+  color: var(--andrew);
+  font-weight: 600;
+  font-size: 0.92em;
+  padding: 1px 7px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.andrew-block {
+  display: block;
+  background: rgba(181,100,47,0.07);
+  border: 1.5px dashed var(--andrew);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  margin: 12px 0;
+  color: #6f3c17;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.andrew-block::before,
+.andrew-tag::before {
+  content: "⚑ ANDREW";
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: var(--andrew);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.andrew-block strong { color: #5a3012; }
+
+/* ---------- Breadcrumb: non-linked parent (no hub yet) ---------- */
+.breadcrumbs .crumb-plain { color: var(--ink-muted); }
+
+/* ---------- Itinerary summary box ---------- */
+.itin-summary-wrap { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: var(--s-12); align-items: start; }
+.itin-summary h1 { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: var(--s-4); }
+.itin-summary .itin-lede { font-size: 1.2rem; color: var(--ey-forest); line-height: 1.55; margin-bottom: var(--s-6); max-width: 42ch; }
+.itin-facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; background: var(--border-hairline); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--s-6); }
+.itin-fact { background: var(--surface-raised); padding: 14px 16px; }
+.itin-fact .lbl { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 3px; }
+.itin-fact .val { font-size: 1.02rem; font-weight: 500; color: var(--ink); line-height: 1.3; }
+
+/* Price + CTA card (sticky on desktop) */
+.itin-cta-card { background: var(--surface-raised); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); padding: var(--s-8); position: sticky; top: 92px; }
+.itin-cta-card .ip-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; }
+.itin-cta-card .ip-amt { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--ey-ink); }
+.itin-cta-card .ip-amt span { font-family: var(--font-body); font-size: 0.95rem; color: var(--ink-muted); font-weight: 500; }
+.itin-cta-card .ip-provisional { display: inline-block; margin: 10px 0 2px; font-size: 0.78rem; font-weight: 600; color: var(--andrew, #94501F); background: rgba(181,100,47,0.10); border: 1px dashed #94501F; border-radius: 999px; padding: 3px 10px; }
+.itin-cta-card .btn { width: 100%; margin-top: var(--s-6); }
+.itin-cta-card .ip-note { display: flex; align-items: center; gap: 7px; font-size: 0.85rem; color: var(--ink-muted); margin: 12px 0 0; }
+.itin-cta-card .ip-note svg { color: var(--ey-forest); flex: none; }
+
+/* ---------- Jump-link sub-nav ---------- */
+/* Sticks just below the sticky site header (≈72px) so the two stack cleanly. */
+.itin-jumpnav { position: sticky; top: 72px; z-index: 90; background: rgba(251,250,246,0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-hairline); }
+.itin-jumpnav-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s-6); display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; }
+.itin-jumpnav-inner::-webkit-scrollbar { display: none; }
+.itin-jumpnav a { flex: none; padding: 15px 16px; font-size: 0.95rem; font-weight: 500; color: var(--ey-forest); border-bottom: 2px solid transparent; white-space: nowrap; }
+.itin-jumpnav a:hover { color: var(--cta); }
+.itin-jumpnav a.is-active { color: var(--ey-ink); border-bottom-color: var(--cta); }
+[id] { scroll-margin-top: 132px; }
+
+/* ---------- Gallery ---------- */
+.itin-gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; gap: var(--s-3); }
+.itin-gallery figure { position: relative; margin: 0; border-radius: var(--radius-img); overflow: hidden; background: var(--surface-stone); }
+.itin-gallery button.gi { display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: zoom-in; background: none; }
+.itin-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+.itin-gallery button.gi:hover img { transform: scale(1.04); }
+.itin-gallery .gi-day { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: #fff; background: rgba(31,42,36,0.72); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.itin-gallery .g-wide { grid-column: span 2; }
+.itin-gallery .g-tall { grid-row: span 2; }
+
+/* Lightbox (progressive enhancement) */
+.itin-lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(15,21,17,0.92); display: none; align-items: center; justify-content: center; padding: 24px; }
+.itin-lightbox.open { display: flex; }
+.itin-lightbox img { max-width: 92vw; max-height: 86vh; width: auto; height: auto; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.itin-lightbox .lb-cap { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: #F3F1EA; font-size: 0.95rem; }
+.itin-lightbox .lb-close { position: absolute; top: 18px; right: 20px; background: rgba(255,255,255,0.12); border: 0; color: #fff; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.itin-lightbox .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.12); border: 0; color: #fff; width: 48px; height: 48px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.itin-lightbox .lb-prev { left: 16px; } .itin-lightbox .lb-next { right: 16px; }
+
+/* ---------- Overview ---------- */
+.itin-overview-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s-12); align-items: start; }
+.itin-includes { list-style: none; padding: 0; margin: var(--s-4) 0 0; display: grid; gap: 10px; }
+.itin-includes li { display: flex; gap: 10px; align-items: flex-start; }
+.itin-includes svg { color: var(--ey-forest); flex: none; margin-top: 2px; }
+.itin-daymap { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.itin-daymap li { display: flex; gap: 14px; align-items: flex-start; }
+.itin-daymap .dm-n { flex: none; width: 34px; height: 34px; border-radius: 999px; background: var(--ey-forest); color: #fff; font-family: var(--font-display); font-size: 1.05rem; display: flex; align-items: center; justify-content: center; }
+.itin-daymap .dm-t { font-weight: 600; color: var(--ink); }
+.itin-daymap .dm-d { color: var(--ink-muted); font-size: 0.95rem; }
+.itin-forwho { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); margin-top: var(--s-8); }
+.itin-forwho .fw { border-radius: var(--radius-card); padding: var(--s-6); border: 1px solid var(--border-hairline); }
+.itin-forwho .fw.good { background: rgba(50,75,62,0.05); }
+.itin-forwho .fw.less { background: rgba(31,42,36,0.03); }
+.itin-forwho h4 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin-bottom: var(--s-3); }
+.itin-forwho ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.itin-forwho li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.98rem; }
+.itin-forwho li svg { flex: none; margin-top: 3px; }
+.itin-forwho .good li svg { color: var(--ey-forest); }
+.itin-forwho .less li svg { color: var(--ink-muted); }
+
+/* ---------- Day-by-day ---------- */
+.itin-days { display: grid; gap: var(--s-12); }
+.itin-day { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--s-12); align-items: center; }
+.itin-day:nth-child(even) .itin-day-media { order: 2; }
+.itin-day-media { position: relative; border-radius: var(--radius-card); overflow: hidden; background: var(--surface-stone); aspect-ratio: 4 / 3; }
+.itin-day-media img { width: 100%; height: 100%; object-fit: cover; }
+.itin-day-media .day-badge { position: absolute; top: 14px; left: 14px; background: rgba(31,42,36,0.72); color: #fff; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; padding: 6px 13px; border-radius: 999px; }
+.itin-day-body .day-eyebrow { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px; }
+.itin-day-body h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); margin-bottom: 10px; }
+.itin-day-timing { display: inline-flex; align-items: center; gap: 7px; font-size: 0.88rem; font-weight: 500; color: var(--ey-forest); background: var(--surface-stone); padding: 5px 12px; border-radius: 999px; margin-bottom: var(--s-4); }
+.itin-day-timing svg { flex: none; }
+.itin-stops { list-style: none; padding: 0; margin: 0 0 var(--s-4); display: grid; gap: 7px; }
+.itin-stops li { display: flex; gap: 9px; align-items: flex-start; }
+.itin-stops li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 9px; border-radius: 999px; background: var(--cta); }
+.itin-day-extras { display: grid; gap: 10px; margin: var(--s-4) 0; }
+.itin-chip { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; padding: 11px 14px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--border-hairline); }
+.itin-chip .ic-ico { flex: none; color: var(--ey-forest); margin-top: 1px; }
+.itin-chip .ic-k { font-weight: 600; }
+.itin-day-link { margin-top: var(--s-2); }
+
+/* ---------- Where to stay ---------- */
+.itin-hotels { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-8); margin-top: var(--s-8); }
+.itin-hotel { border: 1px solid var(--border-hairline); border-radius: var(--radius-card); overflow: hidden; background: var(--surface-raised); display: flex; flex-direction: column; }
+.itin-hotel-media { aspect-ratio: 16/10; background: var(--surface-stone); position: relative; display: flex; align-items: center; justify-content: center; color: var(--ink-muted); }
+.itin-hotel-media img { width: 100%; height: 100%; object-fit: cover; }
+.itin-hotel-body { padding: var(--s-6); display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.itin-hotel-body h3 { margin: 0; font-size: 1.2rem; }
+.itin-hotel-meta { font-size: 0.85rem; color: var(--ink-muted); }
+.itin-stay-note { display: flex; gap: 12px; align-items: flex-start; margin-top: var(--s-8); padding: var(--s-6); background: rgba(50,75,62,0.05); border-radius: var(--radius-card); }
+.itin-stay-note svg { color: var(--ey-forest); flex: none; margin-top: 2px; }
+
+/* ---------- Price ---------- */
+.itin-price-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--s-12); align-items: start; }
+.itin-price-figure { background: var(--surface-raised); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: var(--s-8); }
+.itin-price-figure .pf-amt { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--ey-ink); }
+.itin-price-figure .pf-unit { display: block; color: var(--ink-muted); margin-top: 6px; font-size: 0.95rem; }
+.itin-perhead { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: var(--s-6); }
+.itin-perhead .ph { background: var(--surface-stone); border-radius: var(--radius-card); padding: 14px; text-align: center; }
+.itin-perhead .ph .n { font-family: var(--font-display); font-size: 1.5rem; color: var(--ey-ink); }
+.itin-perhead .ph .l { font-size: 0.8rem; color: var(--ink-muted); }
+.itin-incl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); }
+.itin-incl-cols h4 { margin-bottom: var(--s-3); }
+.itin-incl-cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.itin-incl-cols li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.96rem; }
+.itin-incl-cols li svg { flex: none; margin-top: 3px; }
+.itin-incl-cols .incl li svg { color: var(--ey-forest); }
+.itin-incl-cols .excl li svg { color: var(--ink-muted); }
+
+/* ---------- Designed by Andrew ---------- */
+.itin-designer { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: var(--s-12); align-items: center; }
+.itin-designer-photo { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 1/1; background: var(--surface-stone); max-width: 320px; }
+.itin-designer-photo img { width: 100%; height: 100%; object-fit: cover; }
+.itin-designer blockquote { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; color: var(--ey-ink); margin: 0 0 var(--s-4); }
+
+/* ---------- Guest review ---------- */
+.itin-review { max-width: 760px; margin: 0 auto; text-align: center; }
+.itin-review .stars { color: var(--accent); letter-spacing: 3px; font-size: 1.1rem; }
+.itin-review blockquote { font-family: var(--font-display); font-size: clamp(1.3rem,2.4vw,1.7rem); line-height: 1.4; color: var(--ey-ink); margin: var(--s-4) 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .itin-summary-wrap,
+  .itin-overview-grid,
+  .itin-day,
+  .itin-price-grid,
+  .itin-designer { grid-template-columns: 1fr; gap: var(--s-8); }
+  .itin-day:nth-child(even) .itin-day-media { order: 0; }
+  .itin-cta-card { position: static; }
+  .itin-hotels { grid-template-columns: 1fr; }
+  .itin-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 44vw; }
+  .itin-gallery .g-tall { grid-row: span 1; }
+  .itin-gallery .g-wide { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .itin-facts { grid-template-columns: 1fr; }
+  .itin-forwho,
+  .itin-perhead,
+  .itin-incl-cols { grid-template-columns: 1fr; }
+  .itin-gallery { grid-auto-rows: 54vw; }
+}
