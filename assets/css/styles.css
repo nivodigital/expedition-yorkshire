@@ -709,9 +709,10 @@ ul, ol { margin: 0 0 var(--s-4); padding-left: 1.2em; }
   .aeo-stats { gap: 24px; }
 }
 
-@media (max-width: 1080px) {
-  /* Full desktop nav needs room for 5 multi-word items + phone + CTA;
-     below this, collapse to the hamburger drawer to avoid any wrapping. */
+@media (max-width: 1240px) {
+  /* Full desktop nav needs room for 5 multi-word items + phone + the
+     "Check availability and book" CTA; below this, collapse to the
+     hamburger drawer to avoid any wrapping or horizontal overflow. */
   .nav-main, .nav-phone { display: none; }
   .nav-toggle { display: inline-flex; }
   .mega-wrap { display: none; }
