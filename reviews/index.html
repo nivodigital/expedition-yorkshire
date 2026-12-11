@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="/assets/images/Castleguests.webp">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=9">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -320,7 +320,7 @@
       </nav>
       <div class="nav-actions">
         <a class="nav-phone" href="tel:+441904235928">01904 235928</a>
-        <button class="btn btn-primary btn-sm" data-open-enquiry>Check availability</button>
+        <button class="btn btn-primary btn-sm" data-open-enquiry>Check availability and book</button>
         <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
@@ -423,7 +423,7 @@
       <p class="hero-eyebrow">Reviews</p>
       <h1>What Our Guests Say</h1>
       <p class="hero-sub">We’re proud that so many of our guests travel home with a story to tell. Here are genuine reviews from travellers who have explored Yorkshire and the North of England with us — in their own words.</p>
-      <div class="hero-cta-row"><button class="btn btn-primary" data-open-enquiry data-tour="Reviews">Check availability</button><a class="btn btn-secondary" href="/design-your-tour/">Design your tour</a></div>
+      <div class="hero-cta-row"><button class="btn btn-primary" data-open-enquiry data-tour="Reviews">Ask a question</button><a class="btn btn-secondary" href="/design-your-tour/">Design your tour</a></div>
       <p class="cta-microcopy" style="color:rgba(243,241,234,0.62)">Rated five stars on TripAdvisor by travellers from around the world.</p>
     </div>
     <div class="hero-icons"><div class="hero-icons-inner"><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 6-5-2.8L7 19.3l1-6-4-4 5.4-.7z"/></svg><span>5.0 on TripAdvisor</span></div><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg><span>Guests worldwide</span></div><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg><span>Always private</span></div><div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c-5-4-8-7.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 3.5-3 7-8 11z"/></svg><span>Personal service</span></div></div></div>
@@ -452,7 +452,7 @@
       </div>
       <div class="fc-actions">
         <div class="fc-call"><div class="k">Call us</div><div class="n"><a href="tel:+441904235928" style="color:inherit">01904 235928</a></div></div>
-        <button class="btn btn-primary" data-open-enquiry>Check availability</button>
+        <button class="btn btn-primary" data-open-enquiry>Check availability and book</button>
       </div>
     </div>
     <div class="wrap" style="max-width:1440px">
@@ -547,16 +547,16 @@
       <div class="m-acc-panel"><a href="/reviews/">Guest reviews</a><a href="https://www.tripadvisor.co.uk/Attraction_Review-g186346-d24186764-Reviews-Expedition_Yorkshire_ltd-York_North_Yorkshire_England.html" target="_blank" rel="noopener noreferrer">TripAdvisor</a><a href="https://www.google.com/search?q=Expedition+Yorkshire+Reviews" target="_blank" rel="noopener noreferrer">Google Reviews</a><a href="/press/">In the press</a><a href="/press/">· Harper&#x27;s Bazaar</a><a href="/press/">· Podcasts</a></div></div>
     </div>
     <div class="mobile-drawer-foot">
-      <button class="btn btn-primary btn-block" data-open-enquiry>Check availability</button>
+      <button class="btn btn-primary btn-block" data-open-enquiry>Check availability and book</button>
       <p class="cta-microcopy" style="text-align:center;max-width:none">Book direct for fast replies and personal support.</p>
     </div>
   </div>
   <div class="modal-overlay" id="enquiry-modal" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-label="Check availability">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Booking &amp; enquiries">
       <button class="modal-close" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="enquiry">
       <form class="enquiry-form" data-tour="General enquiry" novalidate>
-        <h2>Check availability</h2>
+        <h2>Ask a question</h2>
         <p class="form-intro">Tell us a few things and we'll build a plan and reply personally — usually the same day.</p>
         <div class="field">
           <label for="ef-name">Your name</label>
@@ -593,7 +593,7 @@
           <label for="ef-msg">Anything else?</label>
           <textarea id="ef-msg" name="message" placeholder="Where you're staying, what you'd love to see…"></textarea><span class="err">Please add a message.</span>
         </div>
-        <button class="btn btn-primary btn-block" type="submit">Check availability</button>
+        <button class="btn btn-primary btn-block" type="submit">Send enquiry</button>
         <p class="form-reply-note">We reply personally, usually the same day. No deposit to enquire.</p>
       </form>
       <div class="form-success" role="status" aria-live="polite">
@@ -613,7 +613,7 @@
       </div>
       <div class="bd-actions">
         <span class="bd-reassure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg>No deposit · a prompt personal reply</span>
-        <button class="btn btn-primary" data-open-enquiry>Check availability</button>
+        <button class="btn btn-primary" data-open-enquiry>Check availability and book</button>
       </div>
     </div>
   </div>
