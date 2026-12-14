@@ -99,6 +99,45 @@
   ]
 }
   </script>
+  <!-- ====== SEASONAL OFFERS styles — remove this <style> block (and the two marked HTML blocks below) to deactivate. See docs/seasonal-offers.md ====== -->
+  <style id="ey-seasonal-offers-css">
+    .ey-so-banner{background:var(--ey-ink);color:var(--ink-on-dark);border-top:1px solid rgba(201,162,75,.45);border-bottom:1px solid rgba(201,162,75,.45)}
+    .ey-so-banner .wrap{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap;padding-top:13px;padding-bottom:13px}
+    .ey-so-banner .ey-so-banner-text{margin:0;font-size:1rem;line-height:1.45;text-align:center}
+    .ey-so-banner .ey-so-eyebrow{display:inline-block;color:var(--ey-gold);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-right:10px}
+    .ey-so-banner strong{font-weight:600;color:#fff}
+    .ey-so-banner .ey-so-banner-link{display:inline-flex;align-items:center;gap:7px;color:var(--ey-gold);font-weight:600;white-space:nowrap}
+    .ey-so-banner .ey-so-banner-link:hover{color:#fff}
+    #seasonal-offers{scroll-margin-top:96px}
+    #seasonal-offers .ey-so-head{max-width:60ch;margin:0 auto var(--s-12);text-align:center}
+    #seasonal-offers .ey-so-head .ey-so-eyebrow{display:block;color:var(--ey-gold);font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin:0 0 var(--s-3)}
+    #seasonal-offers .ey-so-head p{color:var(--ink-on-dark-dim);margin:0}
+    .ey-so-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-8);align-items:stretch}
+    .ey-so-card{background:var(--surface-raised);border:1px solid var(--border-hairline);border-radius:var(--radius-card);overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:var(--shadow-soft);transition:transform var(--t),box-shadow var(--t)}
+    .ey-so-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-raised)}
+    .ey-so-media{position:relative;aspect-ratio:4/3;overflow:hidden}
+    .ey-so-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .ey-so-ribbon{position:absolute;top:14px;left:14px;background:var(--ey-gold);color:var(--ey-ink);font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:6px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(31,42,36,.28)}
+    .ey-so-body{display:flex;flex-direction:column;flex:1;padding:var(--s-6) var(--s-6) var(--s-8)}
+    .ey-so-body .ey-so-kicker{font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ey-amber);margin:0 0 var(--s-2)}
+    #seasonal-offers .ey-so-card h3{color:var(--ey-ink);font-size:1.4rem;line-height:1.2;margin:0 0 var(--s-3)}
+    .ey-so-body>p{color:var(--ink);margin:0 0 var(--s-4)}
+    .ey-so-meta{list-style:none;margin:0 0 var(--s-6);padding:0;display:flex;flex-direction:column;gap:9px}
+    .ey-so-meta li{position:relative;padding-left:27px;font-size:.95rem;line-height:1.45;color:var(--ink)}
+    .ey-so-meta li::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;background:no-repeat center/17px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23324B3E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+    .ey-so-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-top:var(--s-4);border-top:1px solid var(--border-hairline);margin-top:auto}
+    .ey-so-price .amt{font-family:var(--font-display);font-size:2rem;line-height:1;color:var(--ey-ink)}
+    .ey-so-price .per{font-size:.85rem;color:var(--ink-muted)}
+    .ey-so-sub{font-size:.9rem;color:var(--ink);margin:var(--s-2) 0 0}
+    .ey-so-sub strong{color:var(--ey-amber);font-weight:600}
+    .ey-so-note{font-size:.82rem;color:var(--ink-muted);margin:var(--s-3) 0 0;line-height:1.45}
+    .ey-so-card .btn{margin-top:var(--s-6);width:100%}
+    .ey-so-enquire-hint{font-size:.8rem;color:var(--ink-muted);text-align:center;margin:var(--s-3) 0 0}
+    @media (max-width:759px){
+      .ey-so-grid{grid-template-columns:1fr;gap:var(--s-6)}
+      .ey-so-banner .wrap{flex-direction:column;gap:7px}
+    }
+  </style>
 </head>
 <body data-page-tour="">
   <a class="skip-link" href="#main">Skip to content</a><main id="main"><div class="hero on-dark">
@@ -241,7 +280,16 @@
       <span class="trust-sep"></span>
       <span class="trust-item">Always private, never shared</span>
     </div>
-  </div><section class="section aeo"><div class="wrap" style="max-width:1320px">
+  </div>
+  <!-- ====== SEASONAL OFFERS BANNER — remove this block to deactivate (see docs/seasonal-offers.md) ====== -->
+  <aside class="ey-so-banner" aria-label="Seasonal offers">
+    <div class="wrap">
+      <p class="ey-so-banner-text"><span class="ey-so-eyebrow">Seasonal offers</span> Winter private day tours <strong>£795</strong> (save £190) · Christmas Helmsley &amp; Moors half-day <strong>£545</strong></p>
+      <a class="ey-so-banner-link" href="#seasonal-offers">See the offers <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </aside>
+  <!-- ====== /SEASONAL OFFERS BANNER ====== -->
+  <section class="section aeo"><div class="wrap" style="max-width:1320px">
       <div class="aeo-rich">
         <div>
           <span class="eyebrow-line"><span class="rule"></span><span>What is Expedition Yorkshire?</span></span>
@@ -289,7 +337,63 @@
         <button class="btn btn-primary btn-sm btn-block" data-open-enquiry data-tour="All Creatures &amp; Herriot" data-bokun-id="1230925">Check availability and book</button></div></article><article class="feat-card"><div class="media"><img src="/assets/images/Bronte Country generic.webp" width="4032" height="3024" alt="Historic Yorkshire town with a stone railway viaduct above a wooded river gorge on the Brontë and Haworth tour" loading="lazy"><span class="tag-best">Literary &amp; moorland</span></div>
         <div class="body"><h3>Brontë &amp; Haworth</h3><p>The parsonage, the cobbled village and the wild moor that shaped the novels.</p>
         <div class="price"><span class="amt">£985</span><span class="per">/ group</span></div>
-        <button class="btn btn-primary btn-sm btn-block" data-open-enquiry data-tour="Brontë &amp; Haworth" data-bokun-id="1264811">Check availability and book</button></div></article></div></div></section><section class="section bg-paper"><div class="wrap">
+        <button class="btn btn-primary btn-sm btn-block" data-open-enquiry data-tour="Brontë &amp; Haworth" data-bokun-id="1264811">Check availability and book</button></div></article></div></div></section>
+  <!-- ====== SEASONAL OFFERS SECTION — remove this block to deactivate (see docs/seasonal-offers.md) ====== -->
+  <section class="section bg-forest" id="seasonal-offers" aria-labelledby="seasonal-offers-h">
+    <div class="wrap">
+      <div class="ey-so-head">
+        <span class="ey-so-eyebrow">Seasonal offers</span>
+        <h2 class="h2" id="seasonal-offers-h">Winter &amp; Christmas offers</h2>
+        <p>Two private experiences for the colder months — the same driver-guided days, with a little more reason to book now.</p>
+      </div>
+      <div class="ey-so-grid">
+        <article class="ey-so-card">
+          <div class="ey-so-media">
+            <img src="/assets/images/Perfect winters day Malham.webp" width="1350" height="1800" alt="Snow-dusted limestone country near Malham on a winter private day tour in the Yorkshire Dales" loading="lazy">
+            <span class="ey-so-ribbon">Save £190</span>
+          </div>
+          <div class="ey-so-body">
+            <p class="ey-so-kicker">Winter day tour · until 28 Feb 2027</p>
+            <h3>A private Yorkshire day — £795 this winter</h3>
+            <p>Any of our private, driver-guided day tours, with £190 off the usual price through the winter season.</p>
+            <ul class="ey-so-meta">
+              <li>Up to 7 guests — one price for the whole group</li>
+              <li>Day tours only (not transfers)</li>
+              <li>Hotel pickup &amp; a Mercedes V-Class for the day</li>
+            </ul>
+            <div class="ey-so-price"><span class="amt">£795</span><span class="per">per private group</span></div>
+            <p class="ey-so-sub">Usually £985 — <strong>save £190</strong></p>
+            <p class="ey-so-note">Must be purchased and taken before 28 February 2027.</p>
+            <button class="btn btn-primary" data-open-enquiry data-enquiry data-tour="Winter Day Tour Offer (£795)">Ask a question</button>
+            <p class="ey-so-enquire-hint">Enquire and we'll confirm your date and the offer price.</p>
+          </div>
+        </article>
+        <article class="ey-so-card">
+          <div class="ey-so-media">
+            <img src="/assets/images/whitby-moors-coast/Helmsley Castle.webp" width="1600" height="1201" alt="Helmsley Castle and the North York Moors on the Christmas half-day private tour" loading="lazy">
+            <span class="ey-so-ribbon">Christmas</span>
+          </div>
+          <div class="ey-so-body">
+            <p class="ey-so-kicker">Christmas half-day</p>
+            <h3>Christmas Helmsley &amp; the North York Moors</h3>
+            <p>A relaxed half-day through the market town of Helmsley and the North York Moors National Park — around 4 to 5 hours.</p>
+            <ul class="ey-so-meta">
+              <li>Approximately 4–5 hours</li>
+              <li>Up to 7 guests — one price for the whole group</li>
+              <li>Helmsley &amp; the North York Moors National Park</li>
+            </ul>
+            <div class="ey-so-price"><span class="amt">£545</span><span class="per">per private group</span></div>
+            <p class="ey-so-sub">≈ <strong>£78 per person</strong> for a group of seven</p>
+            <p class="ey-so-note">Festive private dates are limited — enquire for availability.</p>
+            <button class="btn btn-primary" data-open-enquiry data-enquiry data-tour="Christmas Half-Day – Helmsley &amp; North York Moors (£545)">Ask a question</button>
+            <p class="ey-so-enquire-hint">Enquire and we'll confirm your date.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ====== /SEASONAL OFFERS SECTION ====== -->
+  <section class="section bg-paper"><div class="wrap">
       <div class="section-head center" style="margin-bottom:52px"><h2 class="h2">Why travellers choose us</h2></div>
       <div class="grid grid-4"><div class="why-card"><div class="tile" style="color:var(--ey-forest)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg></div>
         <h3>Private means private</h3><p>It&#x27;s just your party, every time. You never share the vehicle or the day with strangers.</p></div><div class="why-card"><div class="tile" style="color:var(--ey-forest)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg></div>
