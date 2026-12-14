@@ -1,5 +1,6 @@
 /**
- * Cloudflare Pages middleware — Google Tag Manager container (GTM-T9NBZTF7).
+ * Cloudflare Pages middleware — Google Tag Manager container (GTM-T9NBZTF7)
+ * and host-aware noindex for non-production hosts.
  *
  * Runs on every request. For HTML responses only, it injects the two GTM
  * snippets at Google's recommended positions, using HTMLRewriter:
@@ -14,9 +15,25 @@
  * happens once per response at a single choke point, exactly one GTM instance
  * loads per page. Existing Microsoft Clarity (in main.js) and the Google
  * Search Console meta tag are left completely untouched.
+ *
+ * NOINDEX SAFEGUARD (host-aware): every response served on a host that is NOT
+ * one of the production custom domains below gets `X-Robots-Tag: noindex,
+ * nofollow`. This covers the project's own *.pages.dev hostname, every branch
+ * preview alias and every deployment-hash URL — so no preview/staging surface
+ * can be indexed — while the live production domains stay fully indexable.
+ * The check is on the request host, so it can NEVER apply to production, and
+ * it is safe by default: any unknown host (e.g. a new preview surface) is
+ * treated as non-production and noindexed. If a NEW production custom domain
+ * is added, add it to PROD_HOSTS.
  */
 
 const GTM_ID = "GTM-T9NBZTF7";
+
+// Production hosts that MUST stay indexable. Everything else is noindexed.
+const PROD_HOSTS = new Set([
+  "www.expeditionyorkshire.com",
+  "expeditionyorkshire.com",
+]);
 
 // Google Consent Mode v2 (advanced) — defaults MUST run before GTM loads.
 // All four signals default to 'denied' so GA4 / Google Ads send only
@@ -55,9 +72,24 @@ const GTM_BODY =
 export async function onRequest(context) {
   const response = await context.next();
 
+  // Host-aware noindex. Apply to every response whose host is not a known
+  // production domain, BEFORE the HTML-only GTM transform, so non-HTML assets
+  // on preview hosts are covered too. Wrapped so a fault can never break
+  // delivery.
+  let out = response;
   try {
-    const contentType = response.headers.get("content-type") || "";
-    if (!contentType.includes("text/html")) return response;
+    const host = new URL(context.request.url).hostname.toLowerCase();
+    if (!PROD_HOSTS.has(host)) {
+      out = new Response(response.body, response);
+      out.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+  } catch (err) {
+    out = response;
+  }
+
+  try {
+    const contentType = out.headers.get("content-type") || "";
+    if (!contentType.includes("text/html")) return out;
 
     return new HTMLRewriter()
       .on("head", {
@@ -66,9 +98,9 @@ export async function onRequest(context) {
       .on("body", {
         element(el) { el.prepend(GTM_BODY, { html: true }); }
       })
-      .transform(response);
+      .transform(out);
   } catch (err) {
-    // Never let tag injection break the page — serve the original response.
-    return response;
+    // Never let tag injection break the page — serve the response as-is.
+    return out;
   }
 }
