@@ -1,3 +1,11 @@
+# PREVIEW-ONLY noindex. This file exists only on the `preview-noindex` branch,
+# which the `expedition-yorkshire-preview` Cloudflare Pages project builds from.
+# It is never merged into `main`, so production (www.expeditionyorkshire.com)
+# is never affected. Keep this host crawlable (robots.txt stays Allow: /) so
+# search engines can see this noindex and drop the pages.
+/*
+  X-Robots-Tag: noindex, nofollow
+
 # Cloudflare Pages headers
 # Long-lived, immutable caching for static media. These files are served by
 # stable path; if one is updated, save it under a new filename (or bump a
