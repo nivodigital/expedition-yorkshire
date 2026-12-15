@@ -31,8 +31,24 @@ Then commit and let Cloudflare redeploy. Nothing else needs touching.
 - **Both offers are valid until 28 February 2027, and the tours must be taken by this date.**
 - At Andrew's specific request, the wording **"Must be taken by 28 February 2027."** is shown **in bold** on both promotional cards and in the homepage banner, to avoid any misunderstanding.
 
+## Seasonal offers popup (homepage only)
+A promotional popup was added to the homepage (`index.html`) to make the offers more prominent, **in addition to** the banner and cards. Like the rest, it is self-contained and removable. Three clearly-marked blocks:
+1. **`<style id="ey-so-popup-css">`** — in `<head>`, all popup CSS (scoped under `#ey-so-popup`).
+2. **Popup markup** (`<div id="ey-so-popup">`) — just before the `main.js` script near `</body>`.
+3. **`<script id="ey-so-popup-js">`** — the behaviour, immediately after the markup. No shared files changed; no third-party library.
+
+**Behaviour (all self-contained, no `main.js` change):**
+- Homepage only (it only exists in `index.html`).
+- Appears **5 seconds** after load, **only if** the cookie consent banner and any other modal/drawer are not open (it detects `#consent` without `.hide`, `#enquiry-modal.open`, and `body{overflow:hidden}`); if something is open at 5s it waits and shows once clear (≈60s cap).
+- **Once per browser session** (`sessionStorage` key `ey-so-popup-seen`).
+- Close button, backdrop click, and **Esc** all close it; focus is trapped while open and restored on close (`role="dialog"`, `aria-modal`).
+- Each offer has its **own enquiry CTA** using the same `data-open-enquiry data-enquiry data-tour="…"` pattern as the cards, so it opens the existing enquiry form with the offer pre-selected. The popup **closes before** the enquiry opens (no overlapping modals). Still **enquiry-only** — no Bókun.
+- **Auto-stops from 1 March 2027 (UK time)** — the script returns early once `Date.now() >= 2027-03-01T00:00:00Z` (UK is on GMT through February). No manual removal needed after that date, though you can delete the three blocks any time.
+
+**To remove the popup:** delete the three marked blocks (`<style id="ey-so-popup-css">`, the `SEASONAL OFFERS POPUP` markup, and `<script id="ey-so-popup-js">`). The banner and cards are independent and unaffected.
+
 ## Follow-up actions — confirm with Andrew in January 2027
-1. **Potential rename — Christmas → Valentine's half-day.** Andrew is considering renaming the "Christmas Helmsley & North York Moors" half-day to a **Valentine's half-day** at approximately **5 January 2027**. _Do not change the name or schedule any automatic change yet_ — this is recorded here only as a reminder to confirm with Andrew in January. If confirmed, update: the card kicker/heading, the `data-tour` value on its CTA (so the enquiry pre-selection matches), and the banner text.
+1. **Potential rename — Christmas → Valentine's half-day.** Andrew is considering renaming the "Christmas Helmsley & North York Moors" half-day to a **Valentine's half-day** at approximately **5 January 2027**. _Do not change the name or schedule any automatic change yet_ — this is recorded here only as a reminder to confirm with Andrew in January. If confirmed, update in `index.html`: the card kicker/heading, the `data-tour` value on its CTA (so the enquiry pre-selection matches), the banner text, **and the matching offer in the popup** (its `.ey-pop-kicker`, `.ey-pop-sub`, and the CTA `data-tour`/`aria-label`). Keep the `data-tour` strings identical across card, banner-less and popup so there is a single enquiry option per offer.
 2. **Bókun promotional pricing.** Andrew will confirm how he wants to accommodate the £795 winter rate and the £545 Christmas half-day in Bókun. Until then both offers stay enquiry-only (see "Enabling direct booking" below).
 
 ## Enabling direct "Check availability and book" (optional, needs Andrew + Bókun)
