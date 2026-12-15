@@ -139,6 +139,43 @@
       .ey-so-banner .wrap{flex-direction:column;gap:7px}
     }
   </style>
+  <!-- ====== SEASONAL OFFERS POPUP styles — remove this <style> (and the popup markup + script blocks below) to deactivate. See docs/seasonal-offers.md ====== -->
+  <style id="ey-so-popup-css">
+    #ey-so-popup{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px}
+    #ey-so-popup.open{display:flex}
+    #ey-so-popup .ey-pop-backdrop{position:absolute;inset:0;background:rgba(20,32,26,.62);backdrop-filter:blur(3px)}
+    #ey-so-popup .ey-pop-card{position:relative;z-index:1;width:100%;max-width:620px;max-height:calc(100vh - 40px);overflow-y:auto;background:var(--ey-paper,#FBFAF6);border-radius:14px;box-shadow:0 24px 60px rgba(20,32,26,.42)}
+    #ey-so-popup .ey-pop-media{position:relative;height:172px;border-radius:14px 14px 0 0;overflow:hidden}
+    #ey-so-popup .ey-pop-media img{width:100%;height:100%;object-fit:cover;display:block}
+    #ey-so-popup .ey-pop-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,26,.12),rgba(20,32,26,.74))}
+    #ey-so-popup .ey-pop-head{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px 22px;color:#fff}
+    #ey-so-popup .ey-pop-eyebrow{display:block;color:var(--ey-gold,#C9A24B);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+    #ey-so-popup .ey-pop-title{font-family:var(--font-display,"Fraunces",serif);font-size:1.5rem;line-height:1.12;margin:0;color:#fff}
+    #ey-so-popup .ey-pop-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:999px;border:0;background:rgba(20,32,26,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    #ey-so-popup .ey-pop-close:hover{background:rgba(20,32,26,.82)}
+    #ey-so-popup .ey-pop-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    #ey-so-popup .ey-pop-body{padding:20px 22px 22px}
+    #ey-so-popup .ey-pop-offers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    #ey-so-popup .ey-pop-offer{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border-hairline,rgba(31,42,36,.14));border-radius:10px;padding:14px 14px 15px}
+    #ey-so-popup .ey-pop-kicker{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ey-heather,#6B7F70);margin:0 0 6px}
+    #ey-so-popup .ey-pop-price{font-family:var(--font-display,"Fraunces",serif);font-size:2rem;line-height:1;color:var(--ey-ink,#1F2A24)}
+    #ey-so-popup .ey-pop-price small{font-family:var(--font-body,"Inter",sans-serif);font-size:.78rem;font-weight:400;color:var(--ink-muted,#6B7F70)}
+    #ey-so-popup .ey-pop-sub{font-size:.8rem;line-height:1.4;color:var(--ink-muted,#5c6b60);margin:6px 0 12px}
+    #ey-so-popup .ey-pop-offer .btn{margin-top:auto;width:100%}
+    #ey-so-popup .ey-pop-expiry{text-align:center;margin:16px 0 0;font-size:.95rem;color:var(--ey-ink,#1F2A24)}
+    #ey-so-popup .ey-pop-expiry strong{font-weight:700}
+    @media (max-width:560px){
+      #ey-so-popup{padding:12px}
+      #ey-so-popup .ey-pop-media{height:132px}
+      #ey-so-popup .ey-pop-title{font-size:1.3rem}
+      #ey-so-popup .ey-pop-offers{grid-template-columns:1fr;gap:12px}
+    }
+    @media (max-height:640px){#ey-so-popup .ey-pop-media{height:118px}}
+    @media (prefers-reduced-motion:no-preference){
+      #ey-so-popup.open .ey-pop-card{animation:eyPopIn .28s ease both}
+      @keyframes eyPopIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+    }
+  </style>
 </head>
 <body data-page-tour="">
   <a class="skip-link" href="#main">Skip to content</a><main id="main"><div class="hero on-dark">
@@ -713,6 +750,113 @@
     <button class="btn btn-secondary btn-sm" data-consent="declined" style="color:#F3F1EA;border-color:rgba(243,241,234,0.4)">Decline</button>
     <button class="btn btn-primary btn-sm" data-consent="accepted">Accept</button>
   </div>
+  <!-- ====== SEASONAL OFFERS POPUP — homepage only. Remove this block, its <script id="ey-so-popup-js">, and the <style id="ey-so-popup-css"> in <head> to deactivate. Auto-stops after 28 Feb 2027. See docs/seasonal-offers.md ====== -->
+  <div id="ey-so-popup" role="dialog" aria-modal="true" aria-labelledby="ey-pop-title" aria-describedby="ey-pop-expiry">
+    <div class="ey-pop-backdrop" data-pop-close></div>
+    <div class="ey-pop-card">
+      <button type="button" class="ey-pop-close" data-pop-close aria-label="Close offers">&times;</button>
+      <div class="ey-pop-media">
+        <img src="/assets/images/Perfect winters day Malham.webp" width="1350" height="1800" alt="Snow-dusted limestone country near Malham in the Yorkshire Dales on a winter private day tour" loading="lazy">
+        <div class="ey-pop-head">
+          <span class="ey-pop-eyebrow">Seasonal offers</span>
+          <h2 class="ey-pop-title" id="ey-pop-title">Winter &amp; Christmas private days</h2>
+        </div>
+      </div>
+      <div class="ey-pop-body">
+        <div class="ey-pop-offers">
+          <div class="ey-pop-offer">
+            <p class="ey-pop-kicker">Winter day tours</p>
+            <div class="ey-pop-price">£795 <small>per group</small></div>
+            <p class="ey-pop-sub">Up to 7 guests · save £190 · day tours only</p>
+            <button type="button" class="btn btn-primary btn-sm" data-open-enquiry data-enquiry data-tour="Winter Day Tour Offer (£795)" aria-label="Enquire about the winter day tour offer">Ask a question</button>
+          </div>
+          <div class="ey-pop-offer">
+            <p class="ey-pop-kicker">Christmas half-day</p>
+            <div class="ey-pop-price">£545 <small>per group</small></div>
+            <p class="ey-pop-sub">Up to 7 guests · Helmsley &amp; the Moors</p>
+            <button type="button" class="btn btn-primary btn-sm" data-open-enquiry data-enquiry data-tour="Christmas Half-Day – Helmsley &amp; North York Moors (£545)" aria-label="Enquire about the Christmas half-day offer">Ask a question</button>
+          </div>
+        </div>
+        <p class="ey-pop-expiry" id="ey-pop-expiry"><strong>Must be taken by 28 February 2027.</strong></p>
+      </div>
+    </div>
+  </div>
+  <script id="ey-so-popup-js">
+  (function(){
+    document.addEventListener('DOMContentLoaded', function(){
+      var popup = document.getElementById('ey-so-popup');
+      if(!popup) return;
+      // Auto-stop from 1 March 2027 UK time. The UK is on GMT (UTC+0) through
+      // February, so 1 Mar 2027 00:00 UK == 2027-03-01T00:00:00Z.
+      if (Date.now() >= Date.UTC(2027, 2, 1, 0, 0, 0)) return;
+      // Show at most once per browser session.
+      var KEY = 'ey-so-popup-seen';
+      try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+
+      var lastFocus = null, keyHandler = null;
+
+      function blocked(){
+        var c = document.getElementById('consent');
+        if (c && !c.classList.contains('hide')) return true;        // cookie consent banner open
+        var enq = document.getElementById('enquiry-modal');
+        if (enq && enq.classList.contains('open')) return true;      // enquiry / booking modal open
+        if (document.body.style.overflow === 'hidden') return true;  // any modal/drawer locking scroll
+        return false;
+      }
+      function focusables(){
+        return Array.prototype.slice.call(popup.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )).filter(function(el){ return el.offsetParent !== null; });
+      }
+      function onKey(e){
+        if (e.key === 'Escape'){ e.preventDefault(); hide(); return; }
+        if (e.key === 'Tab'){
+          var f = focusables(); if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+        }
+      }
+      function show(){
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+        lastFocus = document.activeElement;
+        popup.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        keyHandler = onKey;
+        document.addEventListener('keydown', keyHandler, true);
+        var closeBtn = popup.querySelector('.ey-pop-close');
+        if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
+      }
+      function hide(){
+        if (!popup.classList.contains('open')) return;
+        popup.classList.remove('open');
+        document.body.style.overflow = '';
+        if (keyHandler){ document.removeEventListener('keydown', keyHandler, true); keyHandler = null; }
+        if (lastFocus && lastFocus.focus){ try { lastFocus.focus(); } catch (e) {} }
+      }
+
+      popup.addEventListener('click', function(e){
+        if (e.target.closest('[data-pop-close]')){ hide(); return; }
+        // Offer CTA: close the popup FIRST so the enquiry modal never overlaps
+        // it; the site's existing [data-open-enquiry] handler then opens the
+        // enquiry form (with the correct offer pre-selected) as the event bubbles.
+        if (e.target.closest('[data-open-enquiry]')){ hide(); }
+      });
+
+      // Appear after 5s if nothing else is open; otherwise as soon as it clears.
+      setTimeout(function(){
+        if (!blocked()){ show(); return; }
+        var tries = 0;
+        var iv = setInterval(function(){
+          tries++;
+          if (!blocked()){ clearInterval(iv); show(); }
+          else if (tries > 75){ clearInterval(iv); }   // give up after ~60s
+        }, 800);
+      }, 5000);
+    });
+  })();
+  </script>
+  <!-- ====== /SEASONAL OFFERS POPUP ====== -->
   <script src="/assets/js/main.js?v=8" defer></script>
 </body>
 </html>
