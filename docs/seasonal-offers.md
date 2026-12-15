@@ -15,7 +15,7 @@ Both offer CTAs are **"Ask a question"** and open the **enquiry form** (not a B�
 - Winter → `Winter Day Tour Offer (£795)`
 - Christmas → `Christmas Half-Day – Helmsley & North York Moors (£545)`
 
-This is deliberate: at the time of build the Bókun day-tour products still price at **£985** (not the £795 offer), and **no Bókun product exists for the £545 Christmas half-day**. Per the brief, we do **not** send customers to a calendar that would charge the wrong price. See "Enabling direct booking" below.
+This is deliberate and **confirmed by Andrew (Dec 2026): both offers remain enquiry-only for now**, until he confirms how he will accommodate the promotional prices in Bókun. At the time of build the Bókun day-tour products still price at **£985** (not the £795 offer), and **no Bókun product exists for the £545 Christmas half-day**. We do **not** send customers to a calendar that would charge the wrong price. See "Enabling direct booking" below.
 
 ## To remove / deactivate when the offers expire
 Delete the three marked blocks in `index.html`:
@@ -27,9 +27,13 @@ Each has a matching `/SEASONAL OFFERS …` closing comment, so each is easy to s
 
 Then commit and let Cloudflare redeploy. Nothing else needs touching.
 
-## Expiry dates
-- **Winter offer:** must be purchased and taken **before 28 February 2027** (stated on the card).
-- **Christmas half-day:** Andrew has **not** confirmed an expiry — none is stated on the card or assumed. Add one here and on the card if/when he confirms.
+## Expiry dates (confirmed by Andrew, Dec 2026)
+- **Both offers are valid until 28 February 2027, and the tours must be taken by this date.**
+- At Andrew's specific request, the wording **"Must be taken by 28 February 2027."** is shown **in bold** on both promotional cards and in the homepage banner, to avoid any misunderstanding.
+
+## Follow-up actions — confirm with Andrew in January 2027
+1. **Potential rename — Christmas → Valentine's half-day.** Andrew is considering renaming the "Christmas Helmsley & North York Moors" half-day to a **Valentine's half-day** at approximately **5 January 2027**. _Do not change the name or schedule any automatic change yet_ — this is recorded here only as a reminder to confirm with Andrew in January. If confirmed, update: the card kicker/heading, the `data-tour` value on its CTA (so the enquiry pre-selection matches), and the banner text.
+2. **Bókun promotional pricing.** Andrew will confirm how he wants to accommodate the £795 winter rate and the £545 Christmas half-day in Bókun. Until then both offers stay enquiry-only (see "Enabling direct booking" below).
 
 ## Enabling direct "Check availability and book" (optional, needs Andrew + Bókun)
 If Andrew wants the offers bookable directly (not via enquiry), he would need to, in Bókun (we must not change Bókun ourselves):
