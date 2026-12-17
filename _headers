@@ -8,3 +8,9 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/brochures/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Itinerary pages — keep the demo/preview out of search engines until approved
+# for launch. Scoped to the new /itineraries/ path only; no existing page is
+# affected. (The pages also carry a <meta name="robots" content="noindex">.)
+/itineraries/*
+  X-Robots-Tag: noindex, nofollow
