@@ -26,6 +26,34 @@
   function track(event, params) {
     window.dataLayer.push(Object.assign({ event: event }, params || {}));
   }
+
+  // Enquiry conversion (generate_lead) — fired ONCE on the success page.
+  // The form's submit handler stashes the non-PII event params in sessionStorage
+  // immediately before navigating to /enquiry-received/; here we consume-and-delete
+  // them, so the event fires only after a genuine successful submission and never
+  // on refresh, revisit or direct access. GTM is edge-injected on this page, so the
+  // GA4 (and any Google Ads) tag sends with no navigation race. The dataLayer push
+  // is not consent-gated — Consent Mode v2 governs whether GA4 records it, unchanged.
+  (function firePendingLead() {
+    if (location.pathname.replace(/\/+$/, "") !== "/enquiry-received") return;
+    var raw;
+    try { raw = sessionStorage.getItem("ey.lead.pending"); } catch (e) { return; }
+    if (!raw) return;                                  // no genuine submission → no event
+    try { sessionStorage.removeItem("ey.lead.pending"); } catch (e) {} // consume once
+    var lead;
+    try { lead = JSON.parse(raw); } catch (e) { return; }
+    if (!lead || typeof lead !== "object") return;
+    // Freshness guard: ignore a stale stash so an old flag can never fire a false
+    // conversion on a much later visit within the same tab/session.
+    if (!lead.ts || (Date.now() - lead.ts) > 30 * 60 * 1000) return;
+    track("generate_lead", {
+      currency: lead.currency || "GBP",
+      value: lead.value,
+      tour: lead.tour,
+      group_size: lead.group_size || ""
+    });
+  })();
+
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -407,11 +435,21 @@
         }).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (body) {
             if (res.ok && body && body.ok) {
-              track("generate_lead", {
-                currency: "GBP", value: 985,
-                tour: data.tour || form.getAttribute("data-tour") || "General enquiry",
-                group_size: data.group || ""
-              });
+              // Defer the generate_lead conversion to the success page. Firing it
+              // here and navigating in the same tick raced GTM's async GA4 tag,
+              // so the hit was routinely dropped. Instead we stash the (non-PII)
+              // event params for one-time consumption on /enquiry-received/, where
+              // GTM is present and there is no navigation to cut the request short.
+              // Only non-PII fields are stored (tour name, group-size band, value);
+              // never name, email or message.
+              try {
+                sessionStorage.setItem("ey.lead.pending", JSON.stringify({
+                  currency: "GBP", value: 985,
+                  tour: data.tour || form.getAttribute("data-tour") || "General enquiry",
+                  group_size: data.group || "",
+                  ts: Date.now()
+                }));
+              } catch (e) {}
               // Only after a successful API response, redirect to the dedicated
               // success page. Failed submissions fall through to showError below
               // and stay on the form.
