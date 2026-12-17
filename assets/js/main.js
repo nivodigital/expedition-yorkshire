@@ -107,6 +107,13 @@
     { name: 'Chauffeur & Private Transfers',    enquiry: true,  blurb: 'Bespoke routes & airport transfers — tell us your plans.' }
   ];
 
+  // Subset shown by the Winter day-tour offer CTAs (banner / cards / popup):
+  // the four bookable day tours ONLY — no scenic transfers or chauffeur — each
+  // opening its own dedicated Bókun calendar (where the £795 winter price shows).
+  var DAY_TOURS_PICKER = PICKER_TOURS.filter(function (t) {
+    return t.id && !/Transfer/i.test(t.name);
+  });
+
   // Ensure a dedicated calendar widget for `experienceId` exists inside the
   // modal (created once, cached, never mutated) and is the only one shown.
   function showModalCalendar(overlay, experienceId) {
@@ -434,10 +441,9 @@
       lastFocus = document.activeElement;
       var form = $(".enquiry-form", overlay);
       var success = $(".form-success", overlay);
-      var picker = overlay.querySelector(".tour-picker");
       if (form) form.style.display = "none";
       if (success) success.classList.remove("show");
-      if (picker) picker.style.display = "none";
+      $$(".tour-picker", overlay).forEach(function (p) { p.style.display = "none"; });
       var label = $(".modal-tour-label", overlay);
       if (label && tourName) label.textContent = tourName;
       var host = showModalCalendar(overlay, experienceId);
@@ -451,20 +457,26 @@
     }
 
     // Build the branded tour-picker view once and cache it inside the modal.
-    function buildPicker() {
+    function buildPicker(cfg) {
+      cfg = cfg || {};
+      var tours = cfg.tours || PICKER_TOURS;
+      var variant = cfg.variant || "all";
+      var heading = cfg.heading || "Choose your experience";
+      var intro = cfg.intro || "Pick a tour to see live dates and prices, or tell us what you have in mind.";
       var container = overlay.querySelector(".enquiry");
       if (!container) return null;
-      var existing = container.querySelector(".tour-picker");
+      var existing = container.querySelector('.tour-picker[data-variant="' + variant + '"]');
       if (existing) return existing;
       var picker = document.createElement("div");
       picker.className = "tour-picker";
+      picker.setAttribute("data-variant", variant);
       picker.style.display = "none";
       var head =
-        '<h2>Choose your experience</h2>' +
-        '<p class="form-intro">Pick a tour to see live dates and prices, or tell us what you have in mind.</p>';
+        '<h2>' + heading + '</h2>' +
+        '<p class="form-intro">' + intro + '</p>';
       var list = document.createElement("div");
       list.className = "tour-picker-list";
-      PICKER_TOURS.forEach(function (t) {
+      tours.forEach(function (t) {
         var item = document.createElement("button");
         item.type = "button";
         item.className = "tour-picker-item";
@@ -491,27 +503,42 @@
     }
 
     // Open the modal showing the branded tour picker (global CTAs).
-    function openPicker() {
-      lastFocus = document.activeElement;
-      var picker = buildPicker();
+    function showPicker(picker, listName) {
+      if (!picker) return;
       var form = $(".enquiry-form", overlay);
       var success = $(".form-success", overlay);
       var calendars = overlay.querySelector(".bokun-modal-calendars");
       if (form) form.style.display = "none";
       if (success) success.classList.remove("show");
       if (calendars) calendars.style.display = "none";
-      if (picker) picker.style.display = "";
+      $$(".tour-picker", overlay).forEach(function (p) { p.style.display = (p === picker) ? "" : "none"; });
       overlay.classList.add("open");
       document.body.style.overflow = "hidden";
-      var first = picker && picker.querySelector(".tour-picker-item");
+      var first = picker.querySelector(".tour-picker-item");
       if (first) first.focus();
-      track("view_item_list", { item_list_name: "Tour picker" });
+      track("view_item_list", { item_list_name: listName });
+    }
+
+    function openPicker() {
+      lastFocus = document.activeElement;
+      showPicker(buildPicker(), "Tour picker");
+    }
+
+    // Winter day-tour offer CTAs: a picker limited to the four day tours,
+    // each opening its own Bókun calendar (where the £795 winter price shows).
+    function openDayToursPicker() {
+      lastFocus = document.activeElement;
+      showPicker(buildPicker({
+        tours: DAY_TOURS_PICKER,
+        variant: "day",
+        heading: "Choose your winter day tour",
+        intro: "£795 per group this winter — pick your day tour to see live dates and book. Day tours only; up to 7 guests."
+      }), "Winter day tours offer");
     }
 
     // Open the modal showing the enquiry form (no specific bookable tour).
     function open(tourName) {
-      var picker = overlay.querySelector(".tour-picker");
-      if (picker) picker.style.display = "none";
+      $$(".tour-picker", overlay).forEach(function (p) { p.style.display = "none"; });
       lastFocus = document.activeElement;
       overlay.classList.add("open");
       document.body.style.overflow = "hidden";
@@ -549,6 +576,9 @@
       btn.addEventListener("click", function (e) {
         e.preventDefault();
         var tourName = resolveTourName(btn);
+
+        // Winter offer CTAs: open the four-day-tour picker (no transfers).
+        if (btn.hasAttribute("data-day-tours")) { openDayToursPicker(); return; }
 
         // Opt-in: buttons flagged data-enquiry always open the standard
         // enquiry form with this page's tour context, never the Bokun
