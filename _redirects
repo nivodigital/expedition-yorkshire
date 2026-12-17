@@ -28,7 +28,8 @@
 # Non-ASCII slugs are percent-encoded. Existing rules above are unchanged.
 
 /blog/  /journal/  301
-/tours/wuthering-heights-movie-tour/  /tours/  301
+/tours/wuthering-heights-movie-tour/  /tours/bronte-country/  301
+/tours/wuthering-heights-movie-tour  /tours/bronte-country/  301
 /travel-advisors-and-dmcs/  /travel-trade/agents-and-dmcs/  301
 /t-c/  /terms/  301
 /faq-s/  /faqs/  301
@@ -92,3 +93,8 @@
 /blog/yorkshire-at-christmas/  /plan/best-time-to-visit/  301
 /blog/yorkshire-at-winter/  /plan/best-time-to-visit/  301
 /blog/sheep/  /journal/yorkshire-sheep-a-love-letter-to-the-woolly-heart-of-england/  301
+
+# Batch 2026-12-17 -- GSC 404 fixes (Justine): old slugs -> current equivalent tour pages. 301 permanent.
+# (wuthering-heights-movie-tour retargeted above from the generic /tours/ listing to the specific Bronte Country tour.)
+/tours/edinburgh-to-york-hidden/  /transfers/edinburgh-to-york/  301
+/tours/edinburgh-to-york-hidden  /transfers/edinburgh-to-york/  301
